@@ -5149,10 +5149,10 @@ function seed() {
         ort: "Leipzig",
         adresse: "Airbnb Musterweg 3, Leipzig",
         hotelTyp: "hotel",
-        anreise: leg("2026-06-15T06:00", "Dortmund", "amount", "auto", "380", ""),
+        anreise: leg("2026-06-01T06:00", "Dortmund", "amount", "auto", "380", ""),
         abreise: leg("2026-06-22T20:00", "Dortmund", "amount", "auto", "380", ""),
         uebernachtet: true,
-        hotel: { choice: "amount", amount: "420" },
+        hotel: { choice: "amount", amount: "980" },
         verpflegungKeine: false,
         zeitenVorschlag: false,
         sonstige: []
@@ -5184,6 +5184,19 @@ function seed() {
         sonstige: []
       },
       {
+        id: "e-muenchen",
+        ort: "München",
+        adresse: "Pension Isar, München",
+        hotelTyp: "hotel",
+        anreise: leg("2026-09-01T07:00", "Augsburg", "amount", "auto", "80", ""),
+        abreise: leg("2026-10-04T18:00", "Augsburg", "amount", "auto", "80", ""),
+        uebernachtet: true,
+        hotel: { choice: "amount", amount: "1680" },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
         id: "e-dresden",
         ort: "Dresden",
         adresse: "Pension Elbe, Dresden",
@@ -5203,47 +5216,47 @@ function seed() {
         bezeichnung: "Blaues Band Dialog",
         abrechnungsdatum: "2026-03-18",
         einzahlungsdatum: "2026-03-22",
-        betrag: "2480",
-        notiz: "März, frei erfunden",
+        betrag: "22480",
+        notiz: "Q1 inkl. Hannover/Hamburg, frei erfunden",
         rechnungsnummer: "RE-1001",
-        von: "2026-03-04",
+        von: "2026-01-06",
         bis: "2026-03-08",
-        ort: "Hamburg"
+        ort: "Hannover / Hamburg"
       },
       {
         id: "a-licht",
         bezeichnung: "Lichthof Kampagne",
         abrechnungsdatum: "2026-06-28",
         einzahlungsdatum: "2026-07-02",
-        betrag: "3650",
+        betrag: "13650",
         notiz: "",
         rechnungsnummer: "",
-        von: "",
-        bis: "",
-        ort: ""
+        von: "2026-06-01",
+        bis: "2026-06-22",
+        ort: "Leipzig"
       },
       {
         id: "a-feld",
         bezeichnung: "Feldpost Muster GmbH",
         abrechnungsdatum: "2026-09-30",
         einzahlungsdatum: "2026-10-05",
-        betrag: "1920",
-        notiz: "",
+        betrag: "21000",
+        notiz: "September-Kampagne München",
         rechnungsnummer: "RE-1003",
-        von: "",
-        bis: "",
-        ort: ""
+        von: "2026-09-01",
+        bis: "2026-09-30",
+        ort: "München"
       },
       {
         id: "a-nord",
         bezeichnung: "Auftrag Beispiel Nord",
         abrechnungsdatum: "2026-12-20",
         einzahlungsdatum: "2026-12-28",
-        betrag: "4100",
+        betrag: "14100",
         notiz: "",
         rechnungsnummer: "",
-        von: "2026-12-28",
-        bis: "2027-01-03",
+        von: "2026-11-17",
+        bis: "2026-12-20",
         ort: "Dresden"
       }
     ],
@@ -5969,9 +5982,9 @@ function selfTest() {
   check(!longStayIds(demo.einsaetze).has("e-hamburg"), "Hamburg kein Drei-Monats-Hinweis");
   const y26 = lineItems(demo, 2026);
   const y27 = lineItems(demo, 2027);
-  near(sumItems(y26, (i) => i.scope === "einsatz"), 4801, "Einsatzkosten 2026");
+  near(sumItems(y26, (i) => i.scope === "einsatz"), 8405, "Einsatzkosten 2026");
   near(sumItems(y26, (i) => i.scope === "allgemein"), 987, "Allgemeine Kosten 2026");
-  near(incomeOf(demo, 2026), 12150, "Einnahmen 2026");
+  near(incomeOf(demo, 2026), 71230, "Einnahmen 2026");
   near(sumItems(y27, (i) => i.scope === "einsatz"), 279, "Einsatzkosten 2027");
   check(incomeOf(demo, 2027) === 0, "Einnahmen 2027");
   check(invoiceYear({ abrechnungsdatum: "2026-12-20", einzahlungsdatum: "2027-01-05" }) === 2026, "Gutschrift-Jahr zählt");
@@ -6002,7 +6015,7 @@ function selfTest() {
   withBw.einsaetze[1].fruehstueckEnthalten = true;
   const y26bw = lineItems(withBw, 2026);
   check(y26bw.some((i) => i.kind === "bewirtung" && i.amount === 70 && i.receipt === "ok"), "Bewirtung mit Beleg zählt extra");
-  check(y26bw.some((i) => i.einsatzId === "e-leipzig" && i.kind === "verpflegung" && i.amount === 196 && i.receipt === "pauschale"), "Pauschale bleibt neben Bewirtung");
+  check(y26bw.some((i) => i.einsatzId === "e-leipzig" && i.kind === "verpflegung" && i.amount === 588 && i.receipt === "pauschale"), "Pauschale bleibt neben Bewirtung");
   const withOwn = JSON.parse(JSON.stringify(demo));
   withOwn.einsaetze[0].verpflegungEigene = true;
   withOwn.einsaetze[0].verpflegungKeine = true;
@@ -6064,7 +6077,7 @@ function selfTest() {
   ]);
   check(numbered[1].nummer === 1 && numbered[0].nummer === 2, "Nummer höchste+1 nach Datum");
   check(demo.einsaetze.every((e) => Number(e.nummer) > 0), "Demo-Einsätze haben Nummer");
-  check(nextEinsatzNummer(demo.einsaetze) === 6, "nächste Nummer nach Demo");
+  check(nextEinsatzNummer(demo.einsaetze) === 7, "nächste Nummer nach Demo");
   check(normalizeEinsatzHubLevel("uebersicht") === "uebersicht", "Einsatz-Übersicht-Level");
   check(normalizeEinsatzHubLevel("einnahmen") === "einnahmen", "Geld-Level bleibt");
   check(normalizeEinsatzHubLevel("x") === "start", "Hub-Level Fallback");
