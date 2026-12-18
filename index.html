@@ -449,6 +449,89 @@
     font-weight: 600;
     color: var(--muted);
   }
+  .ideas-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+  .ideas-toolbar .ghost,
+  .ideas-toolbar .primary {
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .idea-list li.idea-item {
+    display: grid;
+    gap: 10px;
+  }
+  .idea-item-text {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+  .idea-item-actions,
+  .fragen-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .idea-item-actions .ghost,
+  .idea-item-actions .danger,
+  .fragen-item-actions .ghost,
+  .fragen-item-actions .danger {
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .fragen-item.is-card {
+    cursor: default;
+  }
+  .fragen-item.is-card:active { background: var(--surface-2); }
+  .fragen-item.is-card[aria-pressed="true"]:active {
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface-2));
+  }
+  .fragen-check {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    display: grid;
+    place-items: start;
+    cursor: pointer;
+  }
+  .ideas-edit-card {
+    width: min(520px, 100%);
+    max-height: min(88vh, 720px);
+    overflow: auto;
+  }
+  .ideas-edit-card label {
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .ideas-edit-card input,
+  .ideas-edit-card textarea,
+  .ideas-edit-card select {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-2);
+    padding: 12px 12px;
+    font-weight: 500;
+    color: var(--ink);
+    min-height: 48px;
+  }
+  .ideas-edit-card textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.45;
+  }
   .help-row {
     margin-top: 28px;
     width: 100%;
@@ -3150,6 +3233,7 @@
     margin-bottom: 6px;
   }
   input[type="text"],
+  input[type="email"],
   input[type="date"],
   input[type="time"],
   input[type="datetime-local"],
@@ -3311,6 +3395,173 @@
     transform: translateX(-50%) translateY(0);
   }
 
+  /* Hilfe / Support-Stub — FAB über Dock, unter Sheets */
+  .help-fab {
+    position: fixed;
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: calc(78px + var(--safe-bottom));
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 16px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 0.88rem;
+    box-shadow: 0 8px 24px var(--shadow);
+  }
+  .help-fab.no-dock {
+    bottom: calc(20px + var(--safe-bottom));
+  }
+  .help-fab svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .help-fab:active { background: var(--press); transform: scale(0.97); }
+  .help-sheet-root {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .help-sheet {
+    position: relative;
+    width: min(720px, 100%);
+    max-height: min(90vh, 940px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    padding: 10px 16px 0;
+    box-shadow: 0 -12px 40px var(--shadow);
+    animation: sheet-up 0.22s ease;
+  }
+  .help-disclaimer {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--note-line);
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .help-faq {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 22px;
+  }
+  .help-faq details {
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+    padding: 0;
+    overflow: hidden;
+  }
+  .help-faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 650;
+    font-size: 0.94rem;
+    line-height: 1.35;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .help-faq summary::-webkit-details-marker { display: none; }
+  .help-faq summary::after {
+    content: "›";
+    color: var(--muted);
+    font-size: 1.15rem;
+    transform: rotate(90deg);
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  .help-faq details[open] summary::after { transform: rotate(-90deg); }
+  .help-faq details[open] summary { border-bottom: 1px solid var(--line); }
+  .help-faq .help-faq-body {
+    margin: 0;
+    padding: 12px 16px 14px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+  .help-section-title {
+    margin: 0 0 8px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .help-section-lead {
+    margin: 0 0 10px;
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .help-sent details {
+    margin: 14px 0 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .help-sent summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.86rem;
+    font-weight: 650;
+    color: var(--muted);
+    padding: 4px 0;
+  }
+  .help-sent summary::-webkit-details-marker { display: none; }
+  .help-sent-list {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .help-sent-list li {
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-3);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .help-sent-list strong {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .help-sent-empty {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
   .testfail {
     background: var(--bad);
     color: var(--on-accent);
@@ -3341,6 +3592,19 @@
       border-bottom: 1px solid var(--line);
       max-height: min(88vh, 920px);
     }
+    .help-sheet {
+      border-radius: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      max-height: min(88vh, 920px);
+    }
+    .help-fab {
+      right: max(24px, calc(50% - 360px + 16px));
+      bottom: calc(90px + var(--safe-bottom));
+    }
+    .help-fab.no-dock {
+      bottom: calc(24px + var(--safe-bottom));
+    }
     nav.dock {
       bottom: 12px;
       width: min(720px, calc(100% - 24px));
@@ -3360,6 +3624,9 @@
 const STORAGE_KEY = "einsatzbuch-prototyp-v3";
 const LEGACY_KEY = "einsatzbuch-prototyp-v2";
 const EINSATZ_DRAFT_KEY = "einsatzbuch-einsatz-draft-v1";
+/** TODO: echte Support-Mail eintragen. Später Crisp/SoftDesk-Widget statt mailto. */
+const SUPPORT_EMAIL = "thomas.schenk@profipromotion.de";
+const SUPPORT_MESSAGES_KEY = "supportMessages";
 const KM_RATE = 0.3;
 /** Entwurf: Warnung wenn Nutzer-km über Vorschlag — mit Steuerberater klären. */
 const KM_OVERRIDE_WARN_PCT = 0.1;
@@ -3745,6 +4012,8 @@ function fmtLite(s) {
 }
 
 const FRAGEN_CHECKS_KEY = "fragen-steuerberater-checks-v1";
+const IDEEN_LIST_KEY = "ideen-list-v1";
+const FRAGEN_LIST_KEY = "fragen-list-v1";
 const IDEEN_FRAGEN_STAND = "18.12.2026";
 
 /** Eingebetteter Stand aus IDEEN.md / FRAGEN_STEUERBERATER.md (static file://). */
@@ -3771,9 +4040,11 @@ const IDEEN_DATA = {
         "Profil: IdNr personbezogen; Steuernummer je Wohnsitz/Zeitraum; USt-Id einmal am Profil (nur bei USt-Pflicht, nicht je Wohnsitz); Pkw unter Mehr",
         "Fahrtenbuch vor Ort: Tagesliste Von–Bis (offen / Fahrten / keine Fahrt), Defaults Unterkunft→Gebiet, km via OSRM/Nominatim + Override-Warnung, Uhrzeiten optional",
         "Button Ideen & Fragen",
+        "Hilfe-Panel Stub: schwebender Hilfe-Button, FAQ (Verpflegung / Bewirtung / Belege), Problem melden via mailto + localStorage — später FAQ-KI / Crisp",
         "Gleiche UI überall",
         "Gutschrift: Jahr der Ausstellung zählt (laut Steuerberater), nicht Geldeingang",
-        "DATEV CSV-Export (Extf Buchungsstapel-Entwurf) — Button Übersicht/Profil, Zeitraum = Filter, Standard SKR03 (SKR04 nur Abweichung)"
+        "DATEV CSV-Export (Extf Buchungsstapel-Entwurf) — Button Übersicht/Profil, Zeitraum = Filter, Standard SKR03 (SKR04 nur Abweichung)",
+        "Demo-Seed: fertiger Beispiel-Einsatz Hannover (Anreise Auto ab Münster, 5 Wochen, Gutschriften 21.536 €, wöchentlich Unterkunft 350 + An-/Abreise je 200). Profil → Mehr → „Beispieldaten neu laden“"
       ]
     },
     {
@@ -3798,6 +4069,7 @@ const IDEEN_DATA = {
         "OCR mit Limit",
         "Konto CSV, dann Open Banking",
         "E-Rechnung",
+        "FAQ-KI / Crisp (oder SoftDesk) am Hilfe-Panel statt mailto-Stub",
         "KI / Steuerberater-Chat",
         "WhatsApp",
         "Abo 14,99 / 24,99 €",
@@ -4010,9 +4282,182 @@ function fragenChecksMap() {
   return state._fragenChecks;
 }
 
+function seedIdeasStore() {
+  return {
+    source: IDEEN_DATA.source,
+    sections: IDEEN_DATA.sections.map((sec) => ({
+      id: sec.id,
+      title: sec.title,
+      items: (sec.items || []).map((raw, i) => {
+        if (raw && typeof raw === "object") {
+          return {
+            id: String(raw.id || ("idea-" + sec.id + "-" + (i + 1))),
+            text: String(raw.text != null ? raw.text : "")
+          };
+        }
+        return { id: "idea-" + sec.id + "-" + (i + 1), text: String(raw ?? "") };
+      })
+    }))
+  };
+}
+
+function seedFragenStore() {
+  return {
+    source: FRAGEN_DATA.source,
+    stand: FRAGEN_DATA.stand || IDEEN_FRAGEN_STAND,
+    intro: FRAGEN_DATA.intro || "",
+    sections: FRAGEN_DATA.sections.map((sec) => ({
+      title: sec.title,
+      items: (sec.items || []).map((item, i) => ({
+        id: String(item.id || ("q-" + (i + 1))),
+        title: String(item.title || ""),
+        points: Array.isArray(item.points) ? item.points.map((p) => String(p)) : [],
+        answer: item.answer != null ? String(item.answer) : "",
+        answered: !!item.answered
+      }))
+    }))
+  };
+}
+
+function normalizeIdeasStore(raw) {
+  const seed = seedIdeasStore();
+  if (!raw || typeof raw !== "object" || !Array.isArray(raw.sections)) return seed;
+  const sections = raw.sections.map((sec, si) => {
+    const id = String((sec && sec.id) || ("sec-" + (si + 1)));
+    const title = String((sec && sec.title) || id);
+    const items = Array.isArray(sec && sec.items) ? sec.items : [];
+    return {
+      id,
+      title,
+      items: items.map((rawItem, i) => {
+        if (rawItem && typeof rawItem === "object") {
+          return {
+            id: String(rawItem.id || ("idea-" + id + "-" + (i + 1))),
+            text: String(rawItem.text != null ? rawItem.text : "")
+          };
+        }
+        return { id: "idea-" + id + "-" + (i + 1), text: String(rawItem ?? "") };
+      }).filter((it) => String(it.text || "").trim())
+    };
+  });
+  return {
+    source: String(raw.source || seed.source),
+    sections: sections.length ? sections : seed.sections
+  };
+}
+
+function normalizeFragenStore(raw) {
+  const seed = seedFragenStore();
+  if (!raw || typeof raw !== "object" || !Array.isArray(raw.sections)) return seed;
+  const sections = raw.sections.map((sec) => {
+    const items = Array.isArray(sec && sec.items) ? sec.items : [];
+    return {
+      title: String((sec && sec.title) || "Fragen"),
+      items: items.map((item, i) => {
+        const points = Array.isArray(item && item.points)
+          ? item.points.map((p) => String(p)).filter((p) => p.trim())
+          : (item && item.text != null
+            ? String(item.text).split(/\n+/).map((p) => p.trim()).filter(Boolean)
+            : []);
+        return {
+          id: String((item && item.id) || ("q-" + (i + 1))),
+          title: String((item && item.title) || ""),
+          points,
+          answer: item && item.answer != null ? String(item.answer) : "",
+          answered: !!(item && item.answered)
+        };
+      }).filter((it) => String(it.title || "").trim() || it.points.length)
+    };
+  });
+  return {
+    source: String(raw.source || seed.source),
+    stand: String(raw.stand || seed.stand),
+    intro: String(raw.intro != null ? raw.intro : seed.intro),
+    sections: sections.length ? sections : seed.sections
+  };
+}
+
+function loadIdeasStore() {
+  try {
+    const raw = localStorage.getItem(IDEEN_LIST_KEY);
+    if (!raw) return seedIdeasStore();
+    return normalizeIdeasStore(JSON.parse(raw));
+  } catch (err) {
+    return seedIdeasStore();
+  }
+}
+
+function saveIdeasStore(store) {
+  try {
+    localStorage.setItem(IDEEN_LIST_KEY, JSON.stringify(store || seedIdeasStore()));
+  } catch (err) { /* ignore */ }
+}
+
+function loadFragenStore() {
+  try {
+    const raw = localStorage.getItem(FRAGEN_LIST_KEY);
+    if (!raw) return seedFragenStore();
+    return normalizeFragenStore(JSON.parse(raw));
+  } catch (err) {
+    return seedFragenStore();
+  }
+}
+
+function saveFragenStore(store) {
+  try {
+    localStorage.setItem(FRAGEN_LIST_KEY, JSON.stringify(store || seedFragenStore()));
+  } catch (err) { /* ignore */ }
+}
+
+function ideasStore() {
+  if (!state._ideasStore) state._ideasStore = loadIdeasStore();
+  return state._ideasStore;
+}
+
+function fragenStore() {
+  if (!state._fragenStore) state._fragenStore = loadFragenStore();
+  return state._fragenStore;
+}
+
+function persistIdeasStore() {
+  saveIdeasStore(ideasStore());
+}
+
+function persistFragenStore() {
+  saveFragenStore(fragenStore());
+}
+
+function ideasFindItem(id) {
+  let found = null;
+  let section = null;
+  ideasStore().sections.forEach((sec) => {
+    (sec.items || []).forEach((item) => {
+      if (item.id === id) {
+        found = item;
+        section = sec;
+      }
+    });
+  });
+  return { item: found, section };
+}
+
+function fragenFindRef(id) {
+  let found = null;
+  let section = null;
+  fragenStore().sections.forEach((sec) => {
+    (sec.items || []).forEach((item) => {
+      if (item.id === id) {
+        found = item;
+        section = sec;
+      }
+    });
+  });
+  return { item: found, section };
+}
+
 function fragenItemCount() {
   let n = 0;
-  FRAGEN_DATA.sections.forEach((sec) => { n += sec.items.length; });
+  fragenStore().sections.forEach((sec) => { n += (sec.items || []).length; });
   return n;
 }
 
@@ -4023,20 +4468,104 @@ function fragenIsOn(item, map) {
 }
 
 function fragenFindItem(id) {
-  let found = null;
-  FRAGEN_DATA.sections.forEach((sec) => {
-    sec.items.forEach((item) => { if (item.id === id) found = item; });
-  });
-  return found;
+  return fragenFindRef(id).item;
 }
 
 function fragenDoneCount() {
   const map = fragenChecksMap();
   let n = 0;
-  FRAGEN_DATA.sections.forEach((sec) => {
-    sec.items.forEach((item) => { if (fragenIsOn(item, map)) n += 1; });
+  fragenStore().sections.forEach((sec) => {
+    (sec.items || []).forEach((item) => { if (fragenIsOn(item, map)) n += 1; });
   });
   return n;
+}
+
+function pointsToEditText(points) {
+  return (Array.isArray(points) ? points : []).map((p) => String(p)).join("\n");
+}
+
+function editTextToPoints(text) {
+  return String(text || "")
+    .split(/\n+/)
+    .map((p) => p.replace(/^\s*[-•*]\s*/, "").trim())
+    .filter(Boolean);
+}
+
+function ideasToMarkdown(store) {
+  const s = store || ideasStore();
+  let out = "# Ideen — Einsatzbuch / Fundraiser\n\n";
+  out += "Stand App · " + IDEEN_FRAGEN_STAND + "\n\n";
+  (s.sections || []).forEach((sec) => {
+    out += "## " + (sec.title || sec.id) + "\n\n";
+    (sec.items || []).forEach((item) => {
+      out += "- " + String(item.text || "").replace(/\n+/g, " ") + "\n";
+    });
+    out += "\n";
+  });
+  return out.trim() + "\n";
+}
+
+function fragenToMarkdown(store) {
+  const s = store || fragenStore();
+  let out = "# Fragen an den Steuerberater\n\n";
+  out += "Stand · " + (s.stand || IDEEN_FRAGEN_STAND) + "\n\n";
+  if (s.intro) out += s.intro + "\n\n";
+  (s.sections || []).forEach((sec) => {
+    out += "## " + (sec.title || "Fragen") + "\n\n";
+    (sec.items || []).forEach((item, idx) => {
+      out += "### " + (item.title || ("Frage " + (idx + 1))) + "\n\n";
+      (item.points || []).forEach((p) => { out += "- " + p + "\n"; });
+      if (item.answer) out += "\nAntwort: " + item.answer + "\n";
+      out += "\n";
+    });
+  });
+  return out.trim() + "\n";
+}
+
+function downloadTextFile(filename, text, mime) {
+  const blob = new Blob([text], { type: (mime || "text/plain") + ";charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function copyTextToClipboard(text) {
+  const value = String(text || "");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(value).then(() => true).catch(() => false);
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = value;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return Promise.resolve(!!ok);
+  } catch (err) {
+    return Promise.resolve(false);
+  }
+}
+
+function openIdeasEdit(draft) {
+  state.ideasEdit = draft;
+}
+
+function closeIdeasEdit() {
+  state.ideasEdit = null;
+}
+
+function ensureIdeasEdit() {
+  if (!state.ideasEdit) state.ideasEdit = { mode: "idea", isNew: true, sectionId: "next", id: "", title: "", text: "", answer: "" };
+  return state.ideasEdit;
 }
 
 function cents(n) {
@@ -5096,11 +5625,94 @@ function leg(datetime, ort, choice, mittel, km, ticket) {
   return { datetime, ort, choice, mittel, km, ticket };
 }
 
+function demoBeleg(name) {
+  return { name: String(name || "beleg.pdf") };
+}
+
+function seedLeg(datetime, ort, mittel, opts) {
+  opts = opts || {};
+  const row = leg(datetime, ort, "amount", mittel, opts.km != null ? String(opts.km) : "", opts.ticket != null ? String(opts.ticket) : "");
+  if (opts.beleg) {
+    row.beleg = opts.beleg;
+    row.belegFehlt = false;
+  }
+  return row;
+}
+
+function seedIsoRange(fromIso, toIso) {
+  const start = parseISODate(fromIso);
+  const end = parseISODate(toIso);
+  if (!start || !end) return [];
+  return calendarDays(start, end < start ? start : end).map(dateToISODate);
+}
+
 function currentCalendarYear() {
   return new Date().getFullYear();
 }
 
 function seed() {
+  const hannFrom = "2026-02-02";
+  const hannTo = "2026-03-08";
+  const hannHotel = "Hotel Lister, Lister Meile 12, 30161 Hannover";
+  const hannDays = seedIsoRange(hannFrom, hannTo);
+  const localTripDays = { "2026-02-03": 1, "2026-02-10": 1, "2026-02-17": 1, "2026-02-24": 1, "2026-03-03": 1 };
+  const hannFahrten = [];
+  const hannKeine = [];
+  hannDays.forEach((day) => {
+    if (localTripDays[day]) {
+      hannFahrten.push(blankFahrtVorOrt({
+        id: "fv-hann-hin-" + day,
+        date: day,
+        von: hannHotel,
+        nach: "Hannover Innenstadt",
+        km: "14",
+        suggestedKm: "14",
+        kmManual: false,
+        abfahrt: "08:30",
+        ankunft: "08:50",
+        role: "hin"
+      }));
+      hannFahrten.push(blankFahrtVorOrt({
+        id: "fv-hann-rueck-" + day,
+        date: day,
+        von: "Hannover Innenstadt",
+        nach: hannHotel,
+        km: "14",
+        suggestedKm: "14",
+        kmManual: false,
+        abfahrt: "17:40",
+        ankunft: "18:00",
+        role: "rueck"
+      }));
+    } else {
+      hannKeine.push(day);
+    }
+  });
+  // 5 Wochen × (200 Anreise + 200 Abreise): Woche-1-Anreise + Woche-5-Abreise in den Legs, Rest hier.
+  const hannPendeln = [];
+  [
+    ["1", "ab", "2026-02-06"],
+    ["2", "an", "2026-02-09"],
+    ["2", "ab", "2026-02-13"],
+    ["3", "an", "2026-02-16"],
+    ["3", "ab", "2026-02-20"],
+    ["4", "an", "2026-02-23"],
+    ["4", "ab", "2026-02-27"],
+    ["5", "an", "2026-03-02"]
+  ].forEach(([week, dir, day]) => {
+    const isAn = dir === "an";
+    hannPendeln.push({
+      id: "s-hann-" + dir + "-w" + week,
+      label: (isAn ? "Anreise" : "Abreise") + " Woche " + week +
+        (isAn ? " (Münster→Hannover)" : " (Hannover→Münster)"),
+      kind: isAn ? "hinfahrt" : "rueckfahrt",
+      choice: "amount",
+      amount: "200",
+      beleg: demoBeleg((isAn ? "anreise" : "abreise") + "-woche-" + week + ".pdf"),
+      belegFehlt: false,
+      date: day
+    });
+  });
   const data = {
     version: 3,
     year: currentCalendarYear(),
@@ -5119,10 +5731,10 @@ function seed() {
       idNr: "",
       steuernummer: "12/345/67890",
       ustId: "",
-      heimatadresse: "Musterstadt",
+      heimatadresse: "Münster",
       wohnSitze: [blankWohnsitz({
         id: "w-demo",
-        adresse: "Musterstadt",
+        adresse: "Münster",
         von: "",
         bis: "",
         steuernummer: "12/345/67890"
@@ -5132,17 +5744,65 @@ function seed() {
     },
     einsaetze: [
       {
+        id: "e-hannover",
+        ort: "Hannover",
+        adresse: hannHotel,
+        hotelTyp: "hotel",
+        startdatum: hannFrom,
+        enddatum: hannTo,
+        anreise: seedLeg("2026-02-02T08:00", "Münster", "auto", {
+          km: "250",
+          ticket: "200",
+          beleg: demoBeleg("anreise-muenster-hannover.pdf")
+        }),
+        abreise: seedLeg("2026-03-08T17:00", "Münster", "auto", {
+          km: "250",
+          ticket: "200",
+          beleg: demoBeleg("abreise-hannover-muenster.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "1750",
+          beleg: demoBeleg("hotel-hannover-5-wochen.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        fahrtenVorOrt: hannFahrten,
+        fahrtenKeineTage: hannKeine,
+        sonstige: hannPendeln
+      },
+      {
         id: "e-hamburg",
         ort: "Hamburg",
         adresse: "Beispielhotel, Hamburg",
         hotelTyp: "hotel",
-        anreise: leg("2026-03-04T07:30", "Karlsruhe", "amount", "oepnv", "", "86"),
-        abreise: leg("2026-03-08T19:00", "Karlsruhe", "amount", "oepnv", "", "86"),
+        anreise: seedLeg("2026-03-04T07:30", "Münster", "oepnv", {
+          ticket: "86",
+          beleg: demoBeleg("hamburg-hin.pdf")
+        }),
+        abreise: seedLeg("2026-03-08T19:00", "Münster", "oepnv", {
+          ticket: "86",
+          beleg: demoBeleg("hamburg-rueck.pdf")
+        }),
         uebernachtet: true,
-        hotel: { choice: "amount", amount: "280" },
+        hotel: {
+          choice: "amount",
+          amount: "280",
+          beleg: demoBeleg("hamburg-hotel.pdf"),
+          belegFehlt: false
+        },
         verpflegungKeine: false,
         zeitenVorschlag: false,
-        sonstige: [{ id: "s-plan", label: "Stadtplan", choice: "amount", amount: "8" }]
+        sonstige: [{
+          id: "s-plan",
+          label: "Stadtplan",
+          choice: "amount",
+          amount: "8",
+          beleg: demoBeleg("stadtplan.pdf"),
+          belegFehlt: false
+        }]
       },
       {
         id: "e-leipzig",
@@ -5152,20 +5812,12 @@ function seed() {
         anreise: leg("2026-06-01T06:00", "Dortmund", "amount", "auto", "380", ""),
         abreise: leg("2026-06-22T20:00", "Dortmund", "amount", "auto", "380", ""),
         uebernachtet: true,
-        hotel: { choice: "amount", amount: "980" },
-        verpflegungKeine: false,
-        zeitenVorschlag: false,
-        sonstige: []
-      },
-      {
-        id: "e-hannover",
-        ort: "Hannover",
-        adresse: "Bei Freunden, Beispielstr. 4, Hannover",
-        hotelTyp: "kostenlos",
-        anreise: leg("2026-01-02T08:00", "Kassel", "amount", "auto", "250", ""),
-        abreise: leg("2026-04-10T17:00", "Kassel", "amount", "auto", "250", ""),
-        uebernachtet: true,
-        hotel: { choice: "none", amount: "" },
+        hotel: {
+          choice: "amount",
+          amount: "980",
+          beleg: demoBeleg("leipzig-airbnb.pdf"),
+          belegFehlt: false
+        },
         verpflegungKeine: false,
         zeitenVorschlag: false,
         sonstige: []
@@ -5184,27 +5836,25 @@ function seed() {
         sonstige: []
       },
       {
-        id: "e-muenchen",
-        ort: "München",
-        adresse: "Pension Isar, München",
-        hotelTyp: "hotel",
-        anreise: leg("2026-09-01T07:00", "Augsburg", "amount", "auto", "80", ""),
-        abreise: leg("2026-10-04T18:00", "Augsburg", "amount", "auto", "80", ""),
-        uebernachtet: true,
-        hotel: { choice: "amount", amount: "1680" },
-        verpflegungKeine: false,
-        zeitenVorschlag: false,
-        sonstige: []
-      },
-      {
         id: "e-dresden",
         ort: "Dresden",
         adresse: "Pension Elbe, Dresden",
         hotelTyp: "hotel",
-        anreise: leg("2026-12-28T10:00", "Leipzig", "amount", "oepnv", "", "49"),
-        abreise: leg("2027-01-03T15:00", "Leipzig", "amount", "oepnv", "", "49"),
+        anreise: seedLeg("2026-12-28T10:00", "Leipzig", "oepnv", {
+          ticket: "49",
+          beleg: demoBeleg("dresden-hin.pdf")
+        }),
+        abreise: seedLeg("2027-01-03T15:00", "Leipzig", "oepnv", {
+          ticket: "49",
+          beleg: demoBeleg("dresden-rueck.pdf")
+        }),
         uebernachtet: true,
-        hotel: { choice: "amount", amount: "480" },
+        hotel: {
+          choice: "amount",
+          amount: "480",
+          beleg: demoBeleg("dresden-pension.pdf"),
+          belegFehlt: false
+        },
         verpflegungKeine: false,
         zeitenVorschlag: false,
         sonstige: []
@@ -5212,52 +5862,74 @@ function seed() {
     ],
     abrechnungen: [
       {
-        id: "a-band",
-        bezeichnung: "Blaues Band Dialog",
-        abrechnungsdatum: "2026-03-18",
-        einzahlungsdatum: "2026-03-22",
-        betrag: "22480",
-        notiz: "Q1 inkl. Hannover/Hamburg, frei erfunden",
-        rechnungsnummer: "RE-1001",
-        von: "2026-01-06",
+        id: "a-hann-w1",
+        bezeichnung: "Hannover Kampagne · Woche 1",
+        abrechnungsdatum: "2026-02-08",
+        einzahlungsdatum: "2026-02-12",
+        betrag: "4100",
+        notiz: "Demo-Gutschrift Woche 1",
+        rechnungsnummer: "GS-H-W1",
+        von: "2026-02-02",
+        bis: "2026-02-08",
+        ort: "Hannover",
+        einsatzId: "e-hannover",
+        beleg: demoBeleg("gutschrift-hannover-w1.pdf")
+      },
+      {
+        id: "a-hann-w2",
+        bezeichnung: "Hannover Kampagne · Woche 2",
+        abrechnungsdatum: "2026-02-15",
+        einzahlungsdatum: "2026-02-19",
+        betrag: "4350",
+        notiz: "Demo-Gutschrift Woche 2",
+        rechnungsnummer: "GS-H-W2",
+        von: "2026-02-09",
+        bis: "2026-02-15",
+        ort: "Hannover",
+        einsatzId: "e-hannover",
+        beleg: demoBeleg("gutschrift-hannover-w2.pdf")
+      },
+      {
+        id: "a-hann-w3",
+        bezeichnung: "Hannover Kampagne · Woche 3",
+        abrechnungsdatum: "2026-02-22",
+        einzahlungsdatum: "2026-02-26",
+        betrag: "4280",
+        notiz: "Demo-Gutschrift Woche 3",
+        rechnungsnummer: "GS-H-W3",
+        von: "2026-02-16",
+        bis: "2026-02-22",
+        ort: "Hannover",
+        einsatzId: "e-hannover",
+        beleg: demoBeleg("gutschrift-hannover-w3.pdf")
+      },
+      {
+        id: "a-hann-w4",
+        bezeichnung: "Hannover Kampagne · Woche 4",
+        abrechnungsdatum: "2026-03-01",
+        einzahlungsdatum: "2026-03-05",
+        betrag: "4520",
+        notiz: "Demo-Gutschrift Woche 4",
+        rechnungsnummer: "GS-H-W4",
+        von: "2026-02-23",
+        bis: "2026-03-01",
+        ort: "Hannover",
+        einsatzId: "e-hannover",
+        beleg: demoBeleg("gutschrift-hannover-w4.pdf")
+      },
+      {
+        id: "a-hann-w5",
+        bezeichnung: "Hannover Kampagne · Woche 5",
+        abrechnungsdatum: "2026-03-08",
+        einzahlungsdatum: "2026-03-12",
+        betrag: "4286",
+        notiz: "Demo-Gutschrift Woche 5 · Summe 21.536 €",
+        rechnungsnummer: "GS-H-W5",
+        von: "2026-03-02",
         bis: "2026-03-08",
-        ort: "Hannover / Hamburg"
-      },
-      {
-        id: "a-licht",
-        bezeichnung: "Lichthof Kampagne",
-        abrechnungsdatum: "2026-06-28",
-        einzahlungsdatum: "2026-07-02",
-        betrag: "13650",
-        notiz: "",
-        rechnungsnummer: "",
-        von: "2026-06-01",
-        bis: "2026-06-22",
-        ort: "Leipzig"
-      },
-      {
-        id: "a-feld",
-        bezeichnung: "Feldpost Muster GmbH",
-        abrechnungsdatum: "2026-09-30",
-        einzahlungsdatum: "2026-10-05",
-        betrag: "21000",
-        notiz: "September-Kampagne München",
-        rechnungsnummer: "RE-1003",
-        von: "2026-09-01",
-        bis: "2026-09-30",
-        ort: "München"
-      },
-      {
-        id: "a-nord",
-        bezeichnung: "Auftrag Beispiel Nord",
-        abrechnungsdatum: "2026-12-20",
-        einzahlungsdatum: "2026-12-28",
-        betrag: "14100",
-        notiz: "",
-        rechnungsnummer: "",
-        von: "2026-11-17",
-        bis: "2026-12-20",
-        ort: "Dresden"
+        ort: "Hannover",
+        einsatzId: "e-hannover",
+        beleg: demoBeleg("gutschrift-hannover-w5.pdf")
       }
     ],
     allgemein: {
@@ -5971,40 +6643,48 @@ function selfTest() {
   check(mealSum(hamburg) === 112, "Hamburg-Pauschale");
   const leipzig = mealPlan(parseDT("2026-06-15T06:00"), parseDT("2026-06-22T20:00"), true);
   check(mealSum(leipzig) === 196, "Leipzig-Pauschale");
-  const hannover = mealPlan(parseDT("2026-01-02T08:00"), parseDT("2026-04-10T17:00"), true);
-  check(mealSum(hannover) === 2744, "Hannover-Pauschale");
+  const hannover = mealPlan(parseDT("2026-02-02T08:00"), parseDT("2026-03-08T17:00"), true);
+  check(mealSum(hannover) === 952, "Hannover-Pauschale");
   const dresden = mealPlan(parseDT("2026-12-28T10:00"), parseDT("2027-01-03T15:00"), true);
   check(mealSum(dresden, 2026) === 98, "Dresden 2026");
   check(mealSum(dresden, 2027) === 70, "Dresden 2027");
   check(mealSum(dresden) === 168, "Dresden gesamt");
   const demo = seed();
-  check(longStayIds(demo.einsaetze).has("e-hannover"), "Hannover-Hinweis");
+  const demoHannover = demo.einsaetze.find((e) => e.id === "e-hannover");
+  const demoHamburg = demo.einsaetze.find((e) => e.id === "e-hamburg");
+  const demoLeipzig = demo.einsaetze.find((e) => e.id === "e-leipzig");
+  check(!longStayIds(demo.einsaetze).has("e-hannover"), "Hannover 5 Wochen kein Drei-Monats-Hinweis");
   check(!longStayIds(demo.einsaetze).has("e-hamburg"), "Hamburg kein Drei-Monats-Hinweis");
+  check(demoHannover && demoHannover.ort === "Hannover", "Demo-Haupt-Einsatz Hannover");
+  check(fahrtState(demoHannover.anreise).amount === 200 && demoHannover.anreise.ort === "Münster", "Hannover Anreise Münster 200 €");
+  check(moneyState(demoHannover.hotel).amount === 1750, "Hannover Unterkunft 5×350");
+  near(sumItems(lineItems(demo, 2026), (i) => i.einsatzId === "e-hannover" && (i.kind === "anreise" || i.kind === "abreise" || i.kind === "hinfahrt" || i.kind === "rueckfahrt")), 2000, "Hannover An-/Abreise 5×400");
   const y26 = lineItems(demo, 2026);
   const y27 = lineItems(demo, 2027);
-  near(sumItems(y26, (i) => i.scope === "einsatz"), 8405, "Einsatzkosten 2026");
+  near(sumItems(y26, (i) => i.scope === "einsatz"), 7603, "Einsatzkosten 2026");
   near(sumItems(y26, (i) => i.scope === "allgemein"), 987, "Allgemeine Kosten 2026");
-  near(incomeOf(demo, 2026), 71230, "Einnahmen 2026");
+  near(incomeOf(demo, 2026), 21536, "Einnahmen 2026");
   near(sumItems(y27, (i) => i.scope === "einsatz"), 279, "Einsatzkosten 2027");
   check(incomeOf(demo, 2027) === 0, "Einnahmen 2027");
   check(invoiceYear({ abrechnungsdatum: "2026-12-20", einzahlungsdatum: "2027-01-05" }) === 2026, "Gutschrift-Jahr zählt");
   check(y26.some((i) => i.einsatzId === "e-freiburg" && i.kind === "verpflegung" && i.amount === 0 && i.receipt === "none"), "ohne auswärtige Übernachtung keine Pauschale");
   check(y26.filter((i) => i.receipt === "missing").every((i) => i.kind !== "verpflegung"), "Pauschale hat keinen Belegstatus fehlt");
   check(placesLikelySame("Musterstr. 1, 30159 Hannover", "Hannover"), "Wohnort-Stadt matcht Einsatzort");
-  check(!placesLikelySame("Musterstadt", "Hannover"), "andere Stadt kein Match");
+  check(!placesLikelySame("Münster", "Hannover"), "andere Stadt kein Match");
   check(verpflegungPauschaleAllowedEinsatz({
     ort: "Hannover", adresse: "Bei Freunden, Hannover", hotelTyp: "kostenlos", hotel: { choice: "none" }
-  }, "Musterstadt"), "kostenlos auswärts erlaubt Verpflegung");
+  }, "Münster"), "kostenlos auswärts erlaubt Verpflegung");
   check(!verpflegungPauschaleAllowedEinsatz({
     ort: "Hannover", adresse: "Hotel X, Hannover", hotelTyp: "hotel", hotel: { choice: "amount", amount: "80" }
   }, "Hannover"), "Wohnort=Einsatzort blockiert Verpflegung");
   check(!verpflegungPauschaleAllowedEinsatz({
     ort: "Leipzig", adresse: "", hotelTyp: "kostenlos", hotel: { choice: "none" }
-  }, "Musterstadt"), "ohne Adresse keine Verpflegung");
+  }, "Münster"), "ohne Adresse keine Verpflegung");
   const breakfastProbe = mealPlan(parseDT("2026-03-04T07:30"), parseDT("2026-03-08T19:00"), true);
   check(mealSum(breakfastProbe) === 112, "Frühstück-Häkchen ändert die Pauschale nicht");
   const withBw = JSON.parse(JSON.stringify(demo));
-  withBw.einsaetze[1].bewirtungen = [{
+  const bwLeipzig = withBw.einsaetze.find((e) => e.id === "e-leipzig");
+  bwLeipzig.bewirtungen = [{
     id: "bw-test", label: "Bewirtung Auftraggeber", amount: "70", date: "2026-06-16",
     anlass: "Abstimmung Einsatz",
     personen: "Max Mustermann, Erika Beispiel · Auftraggeber",
@@ -6012,31 +6692,32 @@ function selfTest() {
     teilnehmerFunktion: "Auftraggeber",
     choice: "amount", beleg: { name: "bew.pdf" }, belegFehlt: false
   }];
-  withBw.einsaetze[1].fruehstueckEnthalten = true;
+  bwLeipzig.fruehstueckEnthalten = true;
   const y26bw = lineItems(withBw, 2026);
   check(y26bw.some((i) => i.kind === "bewirtung" && i.amount === 70 && i.receipt === "ok"), "Bewirtung mit Beleg zählt extra");
   check(y26bw.some((i) => i.einsatzId === "e-leipzig" && i.kind === "verpflegung" && i.amount === 588 && i.receipt === "pauschale"), "Pauschale bleibt neben Bewirtung");
   const withOwn = JSON.parse(JSON.stringify(demo));
-  withOwn.einsaetze[0].verpflegungEigene = true;
-  withOwn.einsaetze[0].verpflegungKeine = true;
-  withOwn.einsaetze[0].verpflegungEigeneAmount = "23.50";
-  withOwn.einsaetze[0].verpflegungEigeneDate = "2026-03-05";
-  withOwn.einsaetze[0].verpflegungBeleg = { name: "essen.jpg" };
-  withOwn.einsaetze[0].verpflegungBelegFehlt = false;
+  const ownHamburg = withOwn.einsaetze.find((e) => e.id === "e-hamburg");
+  ownHamburg.verpflegungEigene = true;
+  ownHamburg.verpflegungKeine = true;
+  ownHamburg.verpflegungEigeneAmount = "23.50";
+  ownHamburg.verpflegungEigeneDate = "2026-03-05";
+  ownHamburg.verpflegungBeleg = { name: "essen.jpg" };
+  ownHamburg.verpflegungBelegFehlt = false;
   const yOwn = lineItems(withOwn, 2026);
   check(yOwn.some((i) => i.einsatzId === "e-hamburg" && i.kind === "verpflegung" && i.amount === 23.5 && i.receipt === "ok"), "eigene Verpflegung mit Beleg statt Pauschale");
   check(!yOwn.some((i) => i.einsatzId === "e-hamburg" && i.kind === "verpflegung" && i.receipt === "pauschale"), "keine Pauschale neben eigener Verpflegung");
   check(y26.some((i) => i.title.indexOf("Dresden") === 0 && i.kind === "hotel" && Math.abs(i.amount - 320) < 0.02), "Hotelanteil 2026");
   check(y27.some((i) => i.kind === "hotel" && Math.abs(i.amount - 160) < 0.02), "Hotelanteil 2027");
   check(!y27.some((i) => i.title.indexOf("Anreise") >= 0 && i.einsatzId === "e-dresden"), "Anreise bleibt in 2026");
-  near(fahrtState(demo.einsaetze[1].anreise).amount, 114, "Kilometer Leipzig");
-  check(receiptForLeg(demo.einsaetze[1].anreise) === "pauschale", "Auto-km braucht keinen Beleg");
+  near(fahrtState(demoLeipzig.anreise).amount, 114, "Kilometer Leipzig");
+  check(receiptForLeg(demoLeipzig.anreise) === "pauschale", "Auto-km braucht keinen Beleg");
   check(y26.filter((i) => i.einsatzId === "e-leipzig" && (i.kind === "anreise" || i.kind === "abreise")).every((i) => i.receipt === "pauschale"), "Leipzig Fahrt = Pauschale");
   near(vatOfGross(119), 19, "Umsatzsteuer 19/119");
-  check(demo.abrechnungen.length === 4, "vier Abrechnungen");
+  check(demo.abrechnungen.length === 5, "fünf Abrechnungen");
   check(demo.abrechnungen.every((a) => !("grund" in a)), "kein fester Abrechnungsgrund");
-  check(demo.profil && demo.profil.heimatadresse, "Profil mit Heimatadresse");
-  check(demo.profil.wohnSitze && demo.profil.wohnSitze[0] && demo.profil.wohnSitze[0].adresse === "Musterstadt", "Wohnsitz-Historie");
+  check(demo.profil && demo.profil.heimatadresse === "Münster", "Profil mit Heimatadresse Münster");
+  check(demo.profil.wohnSitze && demo.profil.wohnSitze[0] && demo.profil.wohnSitze[0].adresse === "Münster", "Wohnsitz-Historie");
   check(demo.profil.fuhrerscheinPkw === true && demo.profil.pkwNutzbar === true, "Pkw-Default ja/ja");
   const migrated = normalizeState({
     profil: { name: "X", heimatadresse: "Karlsruhe", steuernummer: "1" },
@@ -6077,7 +6758,7 @@ function selfTest() {
   ]);
   check(numbered[1].nummer === 1 && numbered[0].nummer === 2, "Nummer höchste+1 nach Datum");
   check(demo.einsaetze.every((e) => Number(e.nummer) > 0), "Demo-Einsätze haben Nummer");
-  check(nextEinsatzNummer(demo.einsaetze) === 7, "nächste Nummer nach Demo");
+  check(nextEinsatzNummer(demo.einsaetze) === 6, "nächste Nummer nach Demo");
   check(normalizeEinsatzHubLevel("uebersicht") === "uebersicht", "Einsatz-Übersicht-Level");
   check(normalizeEinsatzHubLevel("einnahmen") === "einnahmen", "Geld-Level bleibt");
   check(normalizeEinsatzHubLevel("x") === "start", "Hub-Level Fallback");
@@ -6185,12 +6866,19 @@ function selfTest() {
   const demoBelege = seed();
   demoBelege.month = null;
   demoBelege.customRange = null;
-  check(incomeBelegeInPeriod(demoBelege).length === 4, "Belege-Einnahmen 2026");
+  check(incomeBelegeInPeriod(demoBelege).length === 5, "Belege-Einnahmen 2026");
   check(expenseBelegeInPeriod(demoBelege).length > 4, "Belege-Ausgaben 2026");
   check(einsatzInPeriod(demoBelege.einsaetze.find((e) => e.id === "e-hamburg"), "2026-03-01", "2026-03-31"), "Hamburg im März");
+  check(einsatzInPeriod(demoBelege.einsaetze.find((e) => e.id === "e-hannover"), "2026-02-01", "2026-03-31"), "Hannover Feb/März");
   check(!einsatzInPeriod(demoBelege.einsaetze.find((e) => e.id === "e-leipzig"), "2026-03-01", "2026-03-31"), "Leipzig nicht im März");
   demoBelege.month = 3;
-  check(incomeBelegeInPeriod(demoBelege).length === 1, "März nur eine Einnahme");
+  check(incomeBelegeInPeriod(demoBelege).length === 2, "März zwei Hannover-Wochen");
+  demoBelege.month = 2;
+  check(incomeBelegeInPeriod(demoBelege).length === 3, "Februar drei Hannover-Wochen");
+  check(
+    cents(demo.abrechnungen.filter((a) => a.einsatzId === "e-hannover").reduce((s, a) => s + invoiceAmount(a), 0)) === 21536,
+    "Hannover-Gutschriften 21.536 €"
+  );
   return errors;
 }
 
@@ -6235,6 +6923,9 @@ state.customRangeDraft = null;
 if (state.belegeKind !== "einnahmen" && state.belegeKind !== "ausgaben") state.belegeKind = "alle";
 state.ideasSheet = false;
 state.ideasTab = "ideen";
+state.ideasEdit = null;
+state.helpSheet = false;
+state.helpDraft = { name: "", email: "", message: "" };
 state.infoTip = null;
 state.profilMore = false;
 state.profilUmzug = null;
@@ -8553,8 +9244,26 @@ function performConfirmedDelete() {
   else if (kind === "hub-an") clearHubLeg("an");
   else if (kind === "hub-ab") clearHubLeg("ab");
   else if (kind === "hub-meal") clearHubMeal();
+  else if (kind === "idea") {
+    const store = ideasStore();
+    store.sections.forEach((sec) => {
+      sec.items = (sec.items || []).filter((it) => it.id !== d.id);
+    });
+    persistIdeasStore();
+  } else if (kind === "frage") {
+    const store = fragenStore();
+    store.sections.forEach((sec) => {
+      sec.items = (sec.items || []).filter((it) => it.id !== d.id);
+    });
+    const map = fragenChecksMap();
+    if (d.id && Object.prototype.hasOwnProperty.call(map, d.id)) {
+      delete map[d.id];
+      saveFragenChecks(map);
+    }
+    persistFragenStore();
+  }
   state.confirmDelete = null;
-  persist();
+  if (kind !== "idea" && kind !== "frage") persist();
   render();
 }
 
@@ -9110,9 +9819,11 @@ function page() {
   const periodSheet = renderPeriodPickerSheet();
   const compose = state.compose ? renderComposeSheet() : "";
   const ideas = renderIdeasFragenSheet();
+  const help = renderHelpSheet();
+  const helpFab = renderHelpFab(showDock);
   const pageTip = !state.compose && state.infoTip ? renderInfoTipOverlay(state.infoTip, true) : "";
-  return fail + chrome(screen) + body + sheet + periodSheet + compose + ideas + pageTip +
-    renderConfirmDelete() + renderMealGateSheet() + (showDock ? dock(dockScreen) : "");
+  return fail + chrome(screen) + body + sheet + periodSheet + compose + ideas + help + pageTip +
+    renderIdeasEditSheet() + renderConfirmDelete() + renderMealGateSheet() + helpFab + (showDock ? dock(dockScreen) : "");
 }
 
 function themeToggleBtn() {
@@ -9131,43 +9842,95 @@ function ideasToggleBtn() {
     '<span class="ideas-toggle-label">Ideen<span class="ideas-toggle-more"> &amp; Fragen</span></span></button>';
 }
 
+function renderIdeasToolbar(kind) {
+  const isFragen = kind === "fragen";
+  return '<div class="ideas-toolbar">' +
+    '<button type="button" class="primary" data-action="' + (isFragen ? "fragen-add" : "ideas-add") + '">Neu hinzufügen</button>' +
+    '<button type="button" class="ghost" data-action="' + (isFragen ? "fragen-copy" : "ideas-copy") + '">Als Text kopieren</button>' +
+    '<button type="button" class="ghost" data-action="' + (isFragen ? "fragen-download" : "ideas-download") + '">Download .md</button>' +
+    "</div>";
+}
+
 function renderIdeasTabBody() {
-  return '<p class="ideas-stand">Stand aus Projektdateien · ' + esc(IDEEN_FRAGEN_STAND) + "</p>" +
-    IDEEN_DATA.sections.map((sec) =>
+  const store = ideasStore();
+  return '<p class="ideas-stand">Editierbar · lokal gespeichert · Seed ' + esc(IDEEN_FRAGEN_STAND) + "</p>" +
+    renderIdeasToolbar("ideen") +
+    store.sections.map((sec) =>
       '<section class="idea-section ' + esc(sec.id) + '"><h3>' + esc(sec.title) + "</h3>" +
       '<ul class="idea-list">' +
-      sec.items.map((item) => "<li>" + fmtLite(item) + "</li>").join("") +
+      (sec.items || []).map((item) =>
+        '<li class="idea-item">' +
+        '<div class="idea-item-text">' + fmtLite(item.text) + "</div>" +
+        '<div class="idea-item-actions">' +
+        '<button type="button" class="ghost" data-action="ideas-edit" data-id="' + esc(item.id) + '">Bearbeiten</button>' +
+        '<button type="button" class="danger" data-action="ask-delete" data-kind="idea" data-id="' + esc(item.id) +
+        '" data-label="' + esc(String(item.text || "").slice(0, 80)) + '">Löschen</button>' +
+        "</div></li>"
+      ).join("") +
       "</ul></section>"
     ).join("") +
-    '<p class="ideas-source">Quelle: ' + esc(IDEEN_DATA.source) + "</p>";
+    '<p class="ideas-source">Seed: ' + esc(store.source || IDEEN_DATA.source) + " · Änderungen im Browser</p>";
 }
 
 function renderFragenTabBody() {
+  const store = fragenStore();
   const map = fragenChecksMap();
   const done = fragenDoneCount();
   const total = fragenItemCount();
   const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19 7"/></svg>';
-  return '<p class="ideas-stand">Stand aus Projektdateien · ' + esc(FRAGEN_DATA.stand || IDEEN_FRAGEN_STAND) + "</p>" +
-    '<p class="fragen-intro">' + esc(FRAGEN_DATA.intro) + "</p>" +
+  return '<p class="ideas-stand">Editierbar · lokal gespeichert · Stand ' + esc(store.stand || IDEEN_FRAGEN_STAND) + "</p>" +
+    '<p class="fragen-intro">' + esc(store.intro || "") + "</p>" +
+    renderIdeasToolbar("fragen") +
     '<p class="fragen-done-count">' + done + " von " + total + " abgehakt</p>" +
-    FRAGEN_DATA.sections.map((sec) =>
+    store.sections.map((sec) =>
       '<section class="fragen-section"><h3>' + esc(sec.title) + "</h3>" +
       '<div class="fragen-list">' +
-      sec.items.map((item) => {
+      (sec.items || []).map((item) => {
         const on = fragenIsOn(item, map);
-        return '<button type="button" class="fragen-item" data-action="fragen-toggle" data-qid="' + esc(item.id) +
-          '" aria-pressed="' + on + '">' +
-          '<span class="fragen-box">' + checkSvg + "</span>" +
-          '<span class="fragen-body"><strong>' + esc(item.title) + "</strong>" +
+        return '<div class="fragen-item is-card" aria-pressed="' + on + '">' +
+          '<button type="button" class="fragen-check" data-action="fragen-toggle" data-qid="' + esc(item.id) +
+          '" aria-pressed="' + on + '" aria-label="Abhaken">' +
+          '<span class="fragen-box">' + checkSvg + "</span></button>" +
+          '<div class="fragen-body"><strong>' + esc(item.title) + "</strong>" +
           (item.points && item.points.length
             ? "<ul>" + item.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul>"
             : "") +
           (item.answer ? '<p class="fragen-answer">' + esc(item.answer) + "</p>" : "") +
-          "</span></button>";
+          '<div class="fragen-item-actions">' +
+          '<button type="button" class="ghost" data-action="fragen-edit" data-id="' + esc(item.id) + '">Bearbeiten</button>' +
+          '<button type="button" class="danger" data-action="ask-delete" data-kind="frage" data-id="' + esc(item.id) +
+          '" data-label="' + esc(String(item.title || "").slice(0, 80)) + '">Löschen</button>' +
+          "</div></div></div>";
       }).join("") +
       "</div></section>"
     ).join("") +
-    '<p class="ideas-source">Quelle: ' + esc(FRAGEN_DATA.source) + "</p>";
+    '<p class="ideas-source">Seed: ' + esc(store.source || FRAGEN_DATA.source) + " · Änderungen im Browser</p>";
+}
+
+function renderIdeasEditSheet() {
+  const d = state.ideasEdit;
+  if (!d) return "";
+  const isFrage = d.mode === "frage";
+  const title = d.isNew
+    ? (isFrage ? "Frage hinzufügen" : "Idee hinzufügen")
+    : (isFrage ? "Frage bearbeiten" : "Idee bearbeiten");
+  const sectionOpts = ideasStore().sections.map((sec) =>
+    '<option value="' + esc(sec.id) + '"' + (sec.id === d.sectionId ? " selected" : "") + ">" + esc(sec.title) + "</option>"
+  ).join("");
+  return '<div class="confirm-root" role="dialog" aria-modal="true" aria-labelledby="ideas-edit-title">' +
+    '<button type="button" class="confirm-backdrop" data-action="ideas-edit-cancel" aria-label="Abbrechen"></button>' +
+    '<div class="confirm-card ideas-edit-card">' +
+    '<strong id="ideas-edit-title">' + esc(title) + "</strong>" +
+    (isFrage
+      ? '<label>Titel<input type="text" data-bind="ie|title" value="' + esc(d.title || "") + '" autocomplete="off"></label>' +
+        '<label>Text (eine Zeile = ein Punkt)<textarea data-bind="ie|text" rows="6">' + esc(d.text || "") + "</textarea></label>" +
+        '<label>Antwort (optional)<textarea data-bind="ie|answer" rows="3">' + esc(d.answer || "") + "</textarea></label>"
+      : '<label>Bereich<select data-bind="ie|sectionId">' + sectionOpts + "</select></label>" +
+        '<label>Text<textarea data-bind="ie|text" rows="5">' + esc(d.text || "") + "</textarea></label>") +
+    '<div class="tools">' +
+    '<button type="button" class="primary" data-action="ideas-edit-save">Speichern</button>' +
+    '<button type="button" class="ghost" data-action="ideas-edit-cancel">Abbrechen</button>' +
+    "</div></div></div>";
 }
 
 function renderIdeasFragenSheet() {
@@ -9223,9 +9986,187 @@ function dock(current) {
 }
 
 function helpPlaceholder() {
-  return '<button type="button" class="help-row" data-action="help-soon">' +
-    "<div><strong>Fragen</strong><span>Bald: Fragen an KI oder Steuerberater</span></div>" +
+  return '<button type="button" class="help-row" data-action="open-help-sheet">' +
+    "<div><strong>Hilfe</strong><span>FAQ und Problem melden</span></div>" +
     '<span class="chev" aria-hidden="true">›</span></button>';
+}
+
+function blankHelpDraft() {
+  return { name: "", email: "", message: "" };
+}
+
+function ensureHelpDraft() {
+  if (!state.helpDraft || typeof state.helpDraft !== "object") state.helpDraft = blankHelpDraft();
+  return state.helpDraft;
+}
+
+function loadSupportMessages() {
+  try {
+    const raw = localStorage.getItem(SUPPORT_MESSAGES_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    return Array.isArray(list) ? list : [];
+  } catch (err) {
+    return [];
+  }
+}
+
+function saveSupportMessages(list) {
+  try {
+    localStorage.setItem(SUPPORT_MESSAGES_KEY, JSON.stringify(list.slice(0, 30)));
+  } catch (err) { /* ignore */ }
+}
+
+function fmtSupportWhen(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso).slice(0, 16);
+    return d.toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" });
+  } catch (err) {
+    return String(iso).slice(0, 16);
+  }
+}
+
+function helpOverlayOpen() {
+  return !!(
+    state.helpSheet ||
+    state.ideasSheet ||
+    state.ideasEdit ||
+    state.compose ||
+    state.detail ||
+    state.periodPicker ||
+    state.confirmDelete ||
+    state.mealGate ||
+    state.infoTip
+  );
+}
+
+function renderHelpFab(showDock) {
+  if (helpOverlayOpen()) return "";
+  return '<button type="button" class="help-fab' + (showDock ? "" : " no-dock") +
+    '" data-action="open-help-sheet" aria-haspopup="dialog" aria-expanded="false" aria-label="Hilfe" title="Hilfe">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.7.9c0 1.5-1.5 2.1-2.3 2.6"/><path d="M12 16.2v.2"/></svg>' +
+    "<span>Hilfe</span></button>";
+}
+
+function renderHelpFaq() {
+  const items = [
+    {
+      q: "Wann gibt es Verpflegungspauschale?",
+      a: "Nur bei dokumentierter auswärtiger Übernachtung (nicht am Wohnort). Unterkunft im Einsatz hinterlegen — z. B. Hotel/Airbnb oder kostenlos bei Freunden. Ohne auswärtige Übernachtung bleibt die Pauschale gesperrt."
+    },
+    {
+      q: "Was braucht Bewirtung?",
+      a: "Bewirtung gilt für fremde Personen. Im Beleg-Formular: Anlass, Namensliste der Teilnehmer und Beleg. Es gibt einen Hinweis zur 70-%-Regel — die App speichert den vollen Betrag."
+    },
+    {
+      q: "Wann brauche ich einen Beleg?",
+      a: "Die meisten Ausgaben brauchen einen Beleg (oder „Später“). Ausnahmen im Prototyp: Verpflegungspauschale und km-Pauschale Auto (0,30 €). Fehlende Belege siehst du als Status „Beleg fehlt“."
+    }
+  ];
+  return '<div class="help-faq">' + items.map((item) =>
+    "<details><summary>" + esc(item.q) + "</summary>" +
+    '<p class="help-faq-body">' + esc(item.a) + "</p></details>"
+  ).join("") + "</div>";
+}
+
+function renderHelpSentList() {
+  const list = loadSupportMessages();
+  if (!list.length) {
+    return '<details class="help-sent"><summary>Gesendete Hinweise (Demo)</summary>' +
+      '<p class="help-sent-empty">Noch keine Hinweise gespeichert.</p></details>';
+  }
+  return '<details class="help-sent"><summary>Gesendete Hinweise (Demo) · ' + list.length + "</summary>" +
+    '<ul class="help-sent-list">' +
+    list.slice(0, 8).map((m) =>
+      "<li><strong>" + esc(fmtSupportWhen(m.at)) +
+      (m.name ? " · " + esc(m.name) : "") +
+      (m.email ? " · " + esc(m.email) : "") +
+      "</strong>" + esc(m.message || "") + "</li>"
+    ).join("") +
+    "</ul></details>";
+}
+
+function renderHelpSheet() {
+  if (!state.helpSheet) return "";
+  const d = ensureHelpDraft();
+  return '<div class="help-sheet-root" role="presentation">' +
+    '<button type="button" class="sheet-backdrop" data-action="close-help-sheet" aria-label="Schließen"></button>' +
+    '<div class="help-sheet" role="dialog" aria-modal="true" aria-label="Hilfe">' +
+    '<div class="sheet-handle" aria-hidden="true"></div>' +
+    '<div class="sheet-head"><div><p class="eyebrow">Support</p><h2>Hilfe</h2></div>' +
+    '<button type="button" class="sheet-close" data-action="close-help-sheet">Fertig</button></div>' +
+    '<div class="sheet-body">' +
+    '<p class="help-disclaimer">Keine Steuerberatung — Support zur App.</p>' +
+    '<h3 class="help-section-title">Häufige Fragen</h3>' +
+    renderHelpFaq() +
+    '<h3 class="help-section-title">Problem melden</h3>' +
+    '<p class="help-section-lead">Öffnet deine E-Mail-App an ' + esc(SUPPORT_EMAIL) +
+    ". Zusätzlich speichert der Prototyp den Hinweis lokal.</p>" +
+    field("Name (optional)", "help|name", d.name, "text", { placeholder: "Dein Name" }) +
+    field("E-Mail (optional)", "help|email", d.email, "email", { placeholder: "du@beispiel.de" }) +
+    textareaField("Was ist das Problem?", "help|message", d.message, {
+      rows: 4,
+      placeholder: "Kurz beschreiben — z. B. wo es hakt oder was fehlt"
+    }) +
+    '<div class="tools"><button type="button" class="primary" data-action="support-send">Senden</button></div>' +
+    renderHelpSentList() +
+    "</div></div></div>";
+}
+
+function openHelpSheet() {
+  state.helpSheet = true;
+  state.ideasSheet = false;
+  state.periodPicker = false;
+  state.customRangePicker = false;
+  state.detail = null;
+  state.compose = null;
+  ensureHelpDraft();
+}
+
+function submitSupportMessage() {
+  const d = ensureHelpDraft();
+  const message = String(d.message || "").trim();
+  if (!message) {
+    window.alert("Bitte kurz beschreiben, was das Problem ist.");
+    return;
+  }
+  const name = String(d.name || "").trim();
+  const email = String(d.email || "").trim();
+  const entry = {
+    id: uid("sup"),
+    at: new Date().toISOString(),
+    name: name,
+    email: email,
+    message: message
+  };
+  const list = loadSupportMessages();
+  list.unshift(entry);
+  saveSupportMessages(list);
+
+  const subject = "Einsatzbuch Support: Problem melden";
+  const bodyLines = [
+    "Problem-Meldung aus der App (MVP-Stub)",
+    "",
+    "Name: " + (name || "—"),
+    "E-Mail: " + (email || "—"),
+    "",
+    "Nachricht:",
+    message,
+    "",
+    "—",
+    "Gesendet: " + fmtSupportWhen(entry.at)
+  ];
+  const mailto = "mailto:" + encodeURIComponent(SUPPORT_EMAIL) +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(bodyLines.join("\n"));
+  try {
+    window.location.href = mailto;
+  } catch (err) { /* ignore */ }
+
+  state.helpDraft = blankHelpDraft();
+  showToast("Hinweis gespeichert — E-Mail öffnet sich");
+  render();
 }
 
 function monthPillLabel() {
@@ -11561,6 +12502,9 @@ function viewProfil() {
         (!profilAutoKmOk()
           ? '<div class="note" style="margin-top:10px">Ohne Pkw/Führerschein ist die Auto-Kilometerpauschale bei Anreise/Abreise gesperrt.</div>'
           : "") +
+        '<div class="tools" style="margin-top:16px">' +
+        '<button type="button" class="ghost" data-action="reset">Beispieldaten neu laden</button></div>' +
+        '<p class="muted" style="margin:8px 0 0">Lädt den Demo-Einsatz Hannover (Münster, 5 Wochen) neu. Eigene Eingaben in diesem Browser gehen verloren.</p>' +
         "</div>"
       : "");
   return '<p class="lead">Einmal ausfüllen. Die aktuelle Adresse ist Start und Ziel, wenn du von zu Hause losfährst.</p>' +
@@ -11921,6 +12865,16 @@ function applyBind(bind, value) {
     if (p[1] === "from" || p[1] === "to") state.customRangeDraft[p[1]] = value;
     return;
   }
+  if (p[0] === "help") {
+    const d = ensureHelpDraft();
+    if (p[1] === "name" || p[1] === "email" || p[1] === "message") d[p[1]] = value;
+    return;
+  }
+  if (p[0] === "ie") {
+    const d = ensureIdeasEdit();
+    if (p[1] === "title" || p[1] === "text" || p[1] === "answer" || p[1] === "sectionId") d[p[1]] = value;
+    return;
+  }
   if (p[0] === "u") {
     if (!state.profilUmzug) state.profilUmzug = { adresse: "", datum: todayISO(), steuernummer: "" };
     if (p[1] === "adresse") state.profilUmzug.adresse = value;
@@ -12157,6 +13111,9 @@ document.getElementById("app").addEventListener("click", (event) => {
   if (state.confirmDelete && action !== "confirm-delete-ok" && action !== "confirm-delete-cancel" && action !== "ask-delete") {
     return;
   }
+  if (state.ideasEdit && action !== "ideas-edit-save" && action !== "ideas-edit-cancel") {
+    return;
+  }
   if (state.mealGate && action !== "meal-gate-close" && action !== "meal-gate-to-unterkunft") {
     return;
   }
@@ -12169,6 +13126,7 @@ document.getElementById("app").addEventListener("click", (event) => {
     state.customRangePicker = false;
     state.customRangeDraft = null;
     state.ideasSheet = false;
+    state.helpSheet = false;
     clearDetailFilter();
     persist();
     render({ scrollTop: true });
@@ -12198,6 +13156,7 @@ document.getElementById("app").addEventListener("click", (event) => {
     state.periodPicker = true;
     state.customRangePicker = false;
     state.ideasSheet = false;
+    state.helpSheet = false;
     state.detail = null;
     state.compose = null;
     state.customRangeDraft = hasCustomRange()
@@ -12239,18 +13198,162 @@ document.getElementById("app").addEventListener("click", (event) => {
     render();
   } else if (action === "open-ideas-sheet") {
     state.ideasSheet = true;
+    state.ideasEdit = null;
+    state.helpSheet = false;
     state.periodPicker = false;
     state.customRangePicker = false;
     if (state.ideasTab !== "fragen") state.ideasTab = "ideen";
     render();
   } else if (action === "close-ideas-sheet") {
     state.ideasSheet = false;
+    state.ideasEdit = null;
     render();
   } else if (action === "ideas-tab") {
     const tab = btn.dataset.tab === "fragen" ? "fragen" : "ideen";
     state.ideasTab = tab;
     state.ideasSheet = true;
+    state.helpSheet = false;
+    state.ideasEdit = null;
     render();
+  } else if (action === "ideas-add") {
+    const store = ideasStore();
+    const first = store.sections[0];
+    openIdeasEdit({
+      mode: "idea",
+      isNew: true,
+      sectionId: (first && first.id) || "next",
+      id: "",
+      title: "",
+      text: "",
+      answer: ""
+    });
+    render();
+  } else if (action === "ideas-edit") {
+    const ref = ideasFindItem(btn.dataset.id);
+    if (!ref.item || !ref.section) return;
+    openIdeasEdit({
+      mode: "idea",
+      isNew: false,
+      sectionId: ref.section.id,
+      id: ref.item.id,
+      title: "",
+      text: ref.item.text || "",
+      answer: ""
+    });
+    render();
+  } else if (action === "fragen-add") {
+    openIdeasEdit({
+      mode: "frage",
+      isNew: true,
+      sectionId: "",
+      id: "",
+      title: "",
+      text: "",
+      answer: ""
+    });
+    render();
+  } else if (action === "fragen-edit") {
+    const ref = fragenFindRef(btn.dataset.id);
+    if (!ref.item) return;
+    openIdeasEdit({
+      mode: "frage",
+      isNew: false,
+      sectionId: "",
+      id: ref.item.id,
+      title: ref.item.title || "",
+      text: pointsToEditText(ref.item.points),
+      answer: ref.item.answer || ""
+    });
+    render();
+  } else if (action === "ideas-edit-cancel") {
+    closeIdeasEdit();
+    render();
+  } else if (action === "ideas-edit-save") {
+    const editRoot = document.querySelector(".ideas-edit-card");
+    if (editRoot) {
+      editRoot.querySelectorAll("[data-bind]").forEach((el) => {
+        applyBind(el.dataset.bind || "", el.value);
+      });
+    }
+    const d = ensureIdeasEdit();
+    if (d.mode === "frage") {
+      const title = String(d.title || "").trim();
+      const points = editTextToPoints(d.text);
+      const answer = String(d.answer || "").trim();
+      if (!title && !points.length) {
+        showToast("Titel oder Text fehlt");
+        return;
+      }
+      const store = fragenStore();
+      if (!store.sections.length) store.sections.push({ title: "Fragen", items: [] });
+      const sec = store.sections[0];
+      if (d.isNew) {
+        sec.items.push({
+          id: uid("q"),
+          title: title || "Neue Frage",
+          points,
+          answer,
+          answered: !!answer
+        });
+      } else {
+        const item = fragenFindItem(d.id);
+        if (!item) return;
+        item.title = title || item.title;
+        item.points = points;
+        item.answer = answer;
+        if (answer) item.answered = true;
+      }
+      persistFragenStore();
+    } else {
+      const text = String(d.text || "").trim();
+      if (!text) {
+        showToast("Text fehlt");
+        return;
+      }
+      const store = ideasStore();
+      let target = store.sections.find((sec) => sec.id === d.sectionId) || store.sections[0];
+      if (!target) {
+        target = { id: "next", title: "Als Nächstes", items: [] };
+        store.sections.push(target);
+      }
+      if (d.isNew) {
+        target.items.push({ id: uid("idea"), text });
+      } else {
+        const ref = ideasFindItem(d.id);
+        if (!ref.item) return;
+        if (ref.section && ref.section.id !== target.id) {
+          ref.section.items = (ref.section.items || []).filter((it) => it.id !== d.id);
+          target.items.push(ref.item);
+        }
+        ref.item.text = text;
+      }
+      persistIdeasStore();
+    }
+    closeIdeasEdit();
+    showToast("Gespeichert");
+    render();
+  } else if (action === "ideas-copy") {
+    copyTextToClipboard(ideasToMarkdown()).then((ok) => {
+      showToast(ok ? "Ideen kopiert" : "Kopieren fehlgeschlagen");
+    });
+  } else if (action === "fragen-copy") {
+    copyTextToClipboard(fragenToMarkdown()).then((ok) => {
+      showToast(ok ? "Fragen kopiert" : "Kopieren fehlgeschlagen");
+    });
+  } else if (action === "ideas-download") {
+    downloadTextFile("IDEEN.md", ideasToMarkdown(), "text/markdown");
+    showToast("IDEEN.md heruntergeladen");
+  } else if (action === "fragen-download") {
+    downloadTextFile("FRAGEN_STEUERBERATER.md", fragenToMarkdown(), "text/markdown");
+    showToast("Fragen.md heruntergeladen");
+  } else if (action === "open-help-sheet") {
+    openHelpSheet();
+    render();
+  } else if (action === "close-help-sheet") {
+    state.helpSheet = false;
+    render();
+  } else if (action === "support-send") {
+    submitSupportMessage();
   } else if (action === "fragen-toggle") {
     const id = btn.dataset.qid;
     if (!id) return;
@@ -12414,12 +13517,6 @@ document.getElementById("app").addEventListener("click", (event) => {
     render();
   } else if (action === "toggle-theme") {
     toggleTheme();
-    render();
-  } else if (action === "help-soon") {
-    state.ideasSheet = true;
-    state.ideasTab = "fragen";
-    state.periodPicker = false;
-    state.customRangePicker = false;
     render();
   } else if (action === "todo-later") {
     const id = btn.dataset.todoId;
@@ -13477,6 +14574,11 @@ document.addEventListener("keydown", (event) => {
     render();
     return;
   }
+  if (state.ideasEdit) {
+    state.ideasEdit = null;
+    render();
+    return;
+  }
   if (state.mealGate) {
     state.mealGate = null;
     render();
@@ -13511,6 +14613,11 @@ document.addEventListener("keydown", (event) => {
     render();
     return;
   }
+  if (state.helpSheet) {
+    state.helpSheet = false;
+    render();
+    return;
+  }
   if (state.ideasSheet) {
     state.ideasSheet = false;
     render();
@@ -13541,7 +14648,7 @@ document.getElementById("app").addEventListener("input", (event) => {
   if (!el) return;
   const bind = el.dataset.bind || "";
   applyBind(bind, el.value);
-  if (bind.startsWith("cr|") || bind.startsWith("u|")) {
+  if (bind.startsWith("cr|") || bind.startsWith("u|") || bind.startsWith("help|") || bind.startsWith("ie|")) {
     return;
   }
   if (!bind.startsWith("c|")) {
@@ -13575,6 +14682,10 @@ document.getElementById("app").addEventListener("change", (event) => {
   const el = event.target.closest("[data-bind]");
   if (!el) return;
   const bind = el.dataset.bind || "";
+  if (bind.startsWith("ie|") || bind.startsWith("help|") || bind.startsWith("cr|") || bind.startsWith("u|")) {
+    applyBind(bind, el.value);
+    return;
+  }
   if (!bind.startsWith("c|")) return;
   applyBind(bind, el.value);
   if (state.compose && state.compose.type === "einsatz") saveEinsatzDraft(state.compose);
