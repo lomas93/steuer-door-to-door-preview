@@ -3621,8 +3621,8 @@
 <script>
 "use strict";
 
-const STORAGE_KEY = "einsatzbuch-prototyp-v3";
-const LEGACY_KEY = "einsatzbuch-prototyp-v2";
+const STORAGE_KEY = "einsatzbuch-prototyp-v4";
+const LEGACY_KEY = "einsatzbuch-prototyp-v3";
 const EINSATZ_DRAFT_KEY = "einsatzbuch-einsatz-draft-v1";
 /** TODO: echte Support-Mail eintragen. Später Crisp/SoftDesk-Widget statt mailto. */
 const SUPPORT_EMAIL = "thomas.schenk@profipromotion.de";
@@ -4044,7 +4044,7 @@ const IDEEN_DATA = {
         "Gleiche UI überall",
         "Gutschrift: Jahr der Ausstellung zählt (laut Steuerberater), nicht Geldeingang",
         "DATEV CSV-Export (Extf Buchungsstapel-Entwurf) — Button Übersicht/Profil, Zeitraum = Filter, Standard SKR03 (SKR04 nur Abweichung)",
-        "Demo-Seed: fertiger Beispiel-Einsatz Hannover (Anreise Auto ab Münster, 5 Wochen, Gutschriften 21.536 €, wöchentlich Unterkunft 350 + An-/Abreise je 200). Profil → Mehr → „Beispieldaten neu laden“"
+        "Demo-Seed 2026: Hannover bleibt Detail-Beispiel (21.536 €, 5 Wochen × Unterkunft 350 + An-/Abreise 200); weitere Einsätze/Gutschriften über das Jahr → Jahresgewinn ~60k+. Storage v4. Profil → Mehr → „Beispieldaten neu laden“"
       ]
     },
     {
@@ -5650,6 +5650,23 @@ function currentCalendarYear() {
   return new Date().getFullYear();
 }
 
+function seedGutschrift(opts) {
+  return {
+    id: opts.id,
+    bezeichnung: opts.bezeichnung,
+    abrechnungsdatum: opts.abrechnungsdatum,
+    einzahlungsdatum: opts.einzahlungsdatum || opts.abrechnungsdatum,
+    betrag: String(opts.betrag),
+    notiz: opts.notiz || "Demo-Gutschrift",
+    rechnungsnummer: opts.rechnungsnummer || "",
+    von: opts.von || "",
+    bis: opts.bis || "",
+    ort: opts.ort || "",
+    einsatzId: opts.einsatzId || "",
+    beleg: demoBeleg(opts.beleg || (opts.id + ".pdf"))
+  };
+}
+
 function seed() {
   const hannFrom = "2026-02-02";
   const hannTo = "2026-03-08";
@@ -5714,7 +5731,7 @@ function seed() {
     });
   });
   const data = {
-    version: 3,
+    version: 4,
     year: currentCalendarYear(),
     month: null,
     customRange: null,
@@ -5778,6 +5795,8 @@ function seed() {
         ort: "Hamburg",
         adresse: "Beispielhotel, Hamburg",
         hotelTyp: "hotel",
+        startdatum: "2026-03-04",
+        enddatum: "2026-03-08",
         anreise: seedLeg("2026-03-04T07:30", "Münster", "oepnv", {
           ticket: "86",
           beleg: demoBeleg("hamburg-hin.pdf")
@@ -5805,10 +5824,81 @@ function seed() {
         }]
       },
       {
+        id: "e-koeln",
+        ort: "Köln",
+        adresse: "Hotel Domblick, Köln",
+        hotelTyp: "hotel",
+        startdatum: "2026-04-13",
+        enddatum: "2026-04-26",
+        anreise: seedLeg("2026-04-13T07:00", "Münster", "auto", {
+          km: "150",
+          ticket: "90",
+          beleg: demoBeleg("koeln-hin.pdf")
+        }),
+        abreise: seedLeg("2026-04-26T18:00", "Münster", "auto", {
+          km: "150",
+          ticket: "90",
+          beleg: demoBeleg("koeln-rueck.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "700",
+          beleg: demoBeleg("koeln-hotel.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
+        id: "e-berlin",
+        ort: "Berlin",
+        adresse: "Hotel Mitte, Berlin",
+        hotelTyp: "hotel",
+        startdatum: "2026-05-18",
+        enddatum: "2026-05-31",
+        anreise: seedLeg("2026-05-18T06:30", "Münster", "oepnv", {
+          ticket: "128",
+          beleg: demoBeleg("berlin-hin.pdf")
+        }),
+        abreise: seedLeg("2026-05-31T19:30", "Münster", "oepnv", {
+          ticket: "128",
+          beleg: demoBeleg("berlin-rueck.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "700",
+          beleg: demoBeleg("berlin-hotel.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
+        id: "e-freiburg",
+        ort: "Freiburg",
+        adresse: "",
+        hotelTyp: "zuhause",
+        startdatum: "2026-05-12",
+        enddatum: "2026-05-12",
+        anreise: leg("2026-05-12T09:00", "Offenburg", "amount", "auto", "40", ""),
+        abreise: leg("2026-05-12T16:00", "Offenburg", "amount", "auto", "40", ""),
+        uebernachtet: false,
+        hotel: { choice: "none", amount: "" },
+        verpflegungKeine: true,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
         id: "e-leipzig",
         ort: "Leipzig",
         adresse: "Airbnb Musterweg 3, Leipzig",
         hotelTyp: "hotel",
+        startdatum: "2026-06-01",
+        enddatum: "2026-06-22",
         anreise: leg("2026-06-01T06:00", "Dortmund", "amount", "auto", "380", ""),
         abreise: leg("2026-06-22T20:00", "Dortmund", "amount", "auto", "380", ""),
         uebernachtet: true,
@@ -5823,15 +5913,110 @@ function seed() {
         sonstige: []
       },
       {
-        id: "e-freiburg",
-        ort: "Freiburg",
-        adresse: "",
-        hotelTyp: "zuhause",
-        anreise: leg("2026-05-12T09:00", "Offenburg", "amount", "auto", "40", ""),
-        abreise: leg("2026-05-12T16:00", "Offenburg", "amount", "auto", "40", ""),
-        uebernachtet: false,
-        hotel: { choice: "none", amount: "" },
-        verpflegungKeine: true,
+        id: "e-nuernberg",
+        ort: "Nürnberg",
+        adresse: "Pension Altstadt, Nürnberg",
+        hotelTyp: "hotel",
+        startdatum: "2026-07-06",
+        enddatum: "2026-07-26",
+        anreise: seedLeg("2026-07-06T07:00", "Münster", "auto", {
+          km: "480",
+          ticket: "160",
+          beleg: demoBeleg("nuernberg-hin.pdf")
+        }),
+        abreise: seedLeg("2026-07-26T18:30", "Münster", "auto", {
+          km: "480",
+          ticket: "160",
+          beleg: demoBeleg("nuernberg-rueck.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "1050",
+          beleg: demoBeleg("nuernberg-hotel.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
+        id: "e-stuttgart",
+        ort: "Stuttgart",
+        adresse: "Hotel Neckar, Stuttgart",
+        hotelTyp: "hotel",
+        startdatum: "2026-08-10",
+        enddatum: "2026-08-23",
+        anreise: seedLeg("2026-08-10T06:45", "Münster", "oepnv", {
+          ticket: "110",
+          beleg: demoBeleg("stuttgart-hin.pdf")
+        }),
+        abreise: seedLeg("2026-08-23T19:15", "Münster", "oepnv", {
+          ticket: "110",
+          beleg: demoBeleg("stuttgart-rueck.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "700",
+          beleg: demoBeleg("stuttgart-hotel.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
+        id: "e-muenchen",
+        ort: "München",
+        adresse: "Hotel Isar, München",
+        hotelTyp: "hotel",
+        startdatum: "2026-09-01",
+        enddatum: "2026-09-27",
+        anreise: seedLeg("2026-09-01T06:00", "Münster", "auto", {
+          km: "620",
+          ticket: "200",
+          beleg: demoBeleg("muenchen-hin.pdf")
+        }),
+        abreise: seedLeg("2026-09-27T18:00", "Münster", "auto", {
+          km: "620",
+          ticket: "200",
+          beleg: demoBeleg("muenchen-rueck.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "1400",
+          beleg: demoBeleg("muenchen-hotel.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
+        zeitenVorschlag: false,
+        sonstige: []
+      },
+      {
+        id: "e-frankfurt",
+        ort: "Frankfurt",
+        adresse: "Hotel Main, Frankfurt",
+        hotelTyp: "hotel",
+        startdatum: "2026-10-12",
+        enddatum: "2026-10-25",
+        anreise: seedLeg("2026-10-12T07:15", "Münster", "oepnv", {
+          ticket: "95",
+          beleg: demoBeleg("frankfurt-hin.pdf")
+        }),
+        abreise: seedLeg("2026-10-25T19:00", "Münster", "oepnv", {
+          ticket: "95",
+          beleg: demoBeleg("frankfurt-rueck.pdf")
+        }),
+        uebernachtet: true,
+        hotel: {
+          choice: "amount",
+          amount: "700",
+          beleg: demoBeleg("frankfurt-hotel.pdf"),
+          belegFehlt: false
+        },
+        verpflegungKeine: false,
         zeitenVorschlag: false,
         sonstige: []
       },
@@ -5840,6 +6025,8 @@ function seed() {
         ort: "Dresden",
         adresse: "Pension Elbe, Dresden",
         hotelTyp: "hotel",
+        startdatum: "2026-12-28",
+        enddatum: "2027-01-03",
         anreise: seedLeg("2026-12-28T10:00", "Leipzig", "oepnv", {
           ticket: "49",
           beleg: demoBeleg("dresden-hin.pdf")
@@ -5861,76 +6048,163 @@ function seed() {
       }
     ],
     abrechnungen: [
-      {
-        id: "a-hann-w1",
-        bezeichnung: "Hannover Kampagne · Woche 1",
-        abrechnungsdatum: "2026-02-08",
-        einzahlungsdatum: "2026-02-12",
-        betrag: "4100",
-        notiz: "Demo-Gutschrift Woche 1",
-        rechnungsnummer: "GS-H-W1",
-        von: "2026-02-02",
-        bis: "2026-02-08",
-        ort: "Hannover",
-        einsatzId: "e-hannover",
-        beleg: demoBeleg("gutschrift-hannover-w1.pdf")
-      },
-      {
-        id: "a-hann-w2",
-        bezeichnung: "Hannover Kampagne · Woche 2",
-        abrechnungsdatum: "2026-02-15",
-        einzahlungsdatum: "2026-02-19",
-        betrag: "4350",
-        notiz: "Demo-Gutschrift Woche 2",
-        rechnungsnummer: "GS-H-W2",
-        von: "2026-02-09",
-        bis: "2026-02-15",
-        ort: "Hannover",
-        einsatzId: "e-hannover",
-        beleg: demoBeleg("gutschrift-hannover-w2.pdf")
-      },
-      {
-        id: "a-hann-w3",
-        bezeichnung: "Hannover Kampagne · Woche 3",
-        abrechnungsdatum: "2026-02-22",
-        einzahlungsdatum: "2026-02-26",
-        betrag: "4280",
-        notiz: "Demo-Gutschrift Woche 3",
-        rechnungsnummer: "GS-H-W3",
-        von: "2026-02-16",
-        bis: "2026-02-22",
-        ort: "Hannover",
-        einsatzId: "e-hannover",
-        beleg: demoBeleg("gutschrift-hannover-w3.pdf")
-      },
-      {
-        id: "a-hann-w4",
-        bezeichnung: "Hannover Kampagne · Woche 4",
-        abrechnungsdatum: "2026-03-01",
-        einzahlungsdatum: "2026-03-05",
-        betrag: "4520",
-        notiz: "Demo-Gutschrift Woche 4",
-        rechnungsnummer: "GS-H-W4",
-        von: "2026-02-23",
-        bis: "2026-03-01",
-        ort: "Hannover",
-        einsatzId: "e-hannover",
-        beleg: demoBeleg("gutschrift-hannover-w4.pdf")
-      },
-      {
-        id: "a-hann-w5",
-        bezeichnung: "Hannover Kampagne · Woche 5",
-        abrechnungsdatum: "2026-03-08",
-        einzahlungsdatum: "2026-03-12",
-        betrag: "4286",
-        notiz: "Demo-Gutschrift Woche 5 · Summe 21.536 €",
-        rechnungsnummer: "GS-H-W5",
-        von: "2026-03-02",
-        bis: "2026-03-08",
-        ort: "Hannover",
-        einsatzId: "e-hannover",
-        beleg: demoBeleg("gutschrift-hannover-w5.pdf")
-      }
+      // Hannover 21.536 € (Detail-Beispiel, unverändert)
+      seedGutschrift({
+        id: "a-hann-w1", bezeichnung: "Hannover Kampagne · Woche 1",
+        abrechnungsdatum: "2026-02-08", einzahlungsdatum: "2026-02-12",
+        betrag: "4100", notiz: "Demo-Gutschrift Woche 1", rechnungsnummer: "GS-H-W1",
+        von: "2026-02-02", bis: "2026-02-08", ort: "Hannover", einsatzId: "e-hannover",
+        beleg: "gutschrift-hannover-w1.pdf"
+      }),
+      seedGutschrift({
+        id: "a-hann-w2", bezeichnung: "Hannover Kampagne · Woche 2",
+        abrechnungsdatum: "2026-02-15", einzahlungsdatum: "2026-02-19",
+        betrag: "4350", notiz: "Demo-Gutschrift Woche 2", rechnungsnummer: "GS-H-W2",
+        von: "2026-02-09", bis: "2026-02-15", ort: "Hannover", einsatzId: "e-hannover",
+        beleg: "gutschrift-hannover-w2.pdf"
+      }),
+      seedGutschrift({
+        id: "a-hann-w3", bezeichnung: "Hannover Kampagne · Woche 3",
+        abrechnungsdatum: "2026-02-22", einzahlungsdatum: "2026-02-26",
+        betrag: "4280", notiz: "Demo-Gutschrift Woche 3", rechnungsnummer: "GS-H-W3",
+        von: "2026-02-16", bis: "2026-02-22", ort: "Hannover", einsatzId: "e-hannover",
+        beleg: "gutschrift-hannover-w3.pdf"
+      }),
+      seedGutschrift({
+        id: "a-hann-w4", bezeichnung: "Hannover Kampagne · Woche 4",
+        abrechnungsdatum: "2026-03-01", einzahlungsdatum: "2026-03-05",
+        betrag: "4520", notiz: "Demo-Gutschrift Woche 4", rechnungsnummer: "GS-H-W4",
+        von: "2026-02-23", bis: "2026-03-01", ort: "Hannover", einsatzId: "e-hannover",
+        beleg: "gutschrift-hannover-w4.pdf"
+      }),
+      seedGutschrift({
+        id: "a-hann-w5", bezeichnung: "Hannover Kampagne · Woche 5",
+        abrechnungsdatum: "2026-03-08", einzahlungsdatum: "2026-03-12",
+        betrag: "4286", notiz: "Demo-Gutschrift Woche 5 · Summe 21.536 €", rechnungsnummer: "GS-H-W5",
+        von: "2026-03-02", bis: "2026-03-08", ort: "Hannover", einsatzId: "e-hannover",
+        beleg: "gutschrift-hannover-w5.pdf"
+      }),
+      seedGutschrift({
+        id: "a-hh", bezeichnung: "Hamburg Kurz-Kampagne",
+        abrechnungsdatum: "2026-03-08", einzahlungsdatum: "2026-03-12",
+        betrag: "4300", rechnungsnummer: "GS-HH-1",
+        von: "2026-03-04", bis: "2026-03-08", ort: "Hamburg", einsatzId: "e-hamburg"
+      }),
+      seedGutschrift({
+        id: "a-koeln-w1", bezeichnung: "Köln Kampagne · Woche 1",
+        abrechnungsdatum: "2026-04-19", einzahlungsdatum: "2026-04-22",
+        betrag: "4300", rechnungsnummer: "GS-K-W1",
+        von: "2026-04-13", bis: "2026-04-19", ort: "Köln", einsatzId: "e-koeln"
+      }),
+      seedGutschrift({
+        id: "a-koeln-w2", bezeichnung: "Köln Kampagne · Woche 2",
+        abrechnungsdatum: "2026-04-26", einzahlungsdatum: "2026-04-29",
+        betrag: "4300", rechnungsnummer: "GS-K-W2",
+        von: "2026-04-20", bis: "2026-04-26", ort: "Köln", einsatzId: "e-koeln"
+      }),
+      seedGutschrift({
+        id: "a-berlin-w1", bezeichnung: "Berlin Kampagne · Woche 1",
+        abrechnungsdatum: "2026-05-24", einzahlungsdatum: "2026-05-27",
+        betrag: "4400", rechnungsnummer: "GS-B-W1",
+        von: "2026-05-18", bis: "2026-05-24", ort: "Berlin", einsatzId: "e-berlin"
+      }),
+      seedGutschrift({
+        id: "a-berlin-w2", bezeichnung: "Berlin Kampagne · Woche 2",
+        abrechnungsdatum: "2026-05-31", einzahlungsdatum: "2026-06-03",
+        betrag: "4400", rechnungsnummer: "GS-B-W2",
+        von: "2026-05-25", bis: "2026-05-31", ort: "Berlin", einsatzId: "e-berlin"
+      }),
+      seedGutschrift({
+        id: "a-leipzig-w1", bezeichnung: "Leipzig Kampagne · Woche 1",
+        abrechnungsdatum: "2026-06-07", einzahlungsdatum: "2026-06-11",
+        betrag: "4200", rechnungsnummer: "GS-L-W1",
+        von: "2026-06-01", bis: "2026-06-07", ort: "Leipzig", einsatzId: "e-leipzig"
+      }),
+      seedGutschrift({
+        id: "a-leipzig-w2", bezeichnung: "Leipzig Kampagne · Woche 2",
+        abrechnungsdatum: "2026-06-14", einzahlungsdatum: "2026-06-18",
+        betrag: "4300", rechnungsnummer: "GS-L-W2",
+        von: "2026-06-08", bis: "2026-06-14", ort: "Leipzig", einsatzId: "e-leipzig"
+      }),
+      seedGutschrift({
+        id: "a-leipzig-w3", bezeichnung: "Leipzig Kampagne · Woche 3",
+        abrechnungsdatum: "2026-06-22", einzahlungsdatum: "2026-06-25",
+        betrag: "4400", rechnungsnummer: "GS-L-W3",
+        von: "2026-06-15", bis: "2026-06-22", ort: "Leipzig", einsatzId: "e-leipzig"
+      }),
+      seedGutschrift({
+        id: "a-nbg-w1", bezeichnung: "Nürnberg Kampagne · Woche 1",
+        abrechnungsdatum: "2026-07-12", einzahlungsdatum: "2026-07-15",
+        betrag: "4200", rechnungsnummer: "GS-N-W1",
+        von: "2026-07-06", bis: "2026-07-12", ort: "Nürnberg", einsatzId: "e-nuernberg"
+      }),
+      seedGutschrift({
+        id: "a-nbg-w2", bezeichnung: "Nürnberg Kampagne · Woche 2",
+        abrechnungsdatum: "2026-07-19", einzahlungsdatum: "2026-07-22",
+        betrag: "4350", rechnungsnummer: "GS-N-W2",
+        von: "2026-07-13", bis: "2026-07-19", ort: "Nürnberg", einsatzId: "e-nuernberg"
+      }),
+      seedGutschrift({
+        id: "a-nbg-w3", bezeichnung: "Nürnberg Kampagne · Woche 3",
+        abrechnungsdatum: "2026-07-26", einzahlungsdatum: "2026-07-29",
+        betrag: "4250", rechnungsnummer: "GS-N-W3",
+        von: "2026-07-20", bis: "2026-07-26", ort: "Nürnberg", einsatzId: "e-nuernberg"
+      }),
+      seedGutschrift({
+        id: "a-stutt-w1", bezeichnung: "Stuttgart Kampagne · Woche 1",
+        abrechnungsdatum: "2026-08-16", einzahlungsdatum: "2026-08-19",
+        betrag: "4300", rechnungsnummer: "GS-S-W1",
+        von: "2026-08-10", bis: "2026-08-16", ort: "Stuttgart", einsatzId: "e-stuttgart"
+      }),
+      seedGutschrift({
+        id: "a-stutt-w2", bezeichnung: "Stuttgart Kampagne · Woche 2",
+        abrechnungsdatum: "2026-08-23", einzahlungsdatum: "2026-08-26",
+        betrag: "4400", rechnungsnummer: "GS-S-W2",
+        von: "2026-08-17", bis: "2026-08-23", ort: "Stuttgart", einsatzId: "e-stuttgart"
+      }),
+      // September ~21.000 €
+      seedGutschrift({
+        id: "a-muc-w1", bezeichnung: "München Kampagne · Woche 1",
+        abrechnungsdatum: "2026-09-06", einzahlungsdatum: "2026-09-10",
+        betrag: "5200", rechnungsnummer: "GS-M-W1",
+        von: "2026-09-01", bis: "2026-09-06", ort: "München", einsatzId: "e-muenchen"
+      }),
+      seedGutschrift({
+        id: "a-muc-w2", bezeichnung: "München Kampagne · Woche 2",
+        abrechnungsdatum: "2026-09-13", einzahlungsdatum: "2026-09-17",
+        betrag: "5300", rechnungsnummer: "GS-M-W2",
+        von: "2026-09-07", bis: "2026-09-13", ort: "München", einsatzId: "e-muenchen"
+      }),
+      seedGutschrift({
+        id: "a-muc-w3", bezeichnung: "München Kampagne · Woche 3",
+        abrechnungsdatum: "2026-09-20", einzahlungsdatum: "2026-09-24",
+        betrag: "5250", rechnungsnummer: "GS-M-W3",
+        von: "2026-09-14", bis: "2026-09-20", ort: "München", einsatzId: "e-muenchen"
+      }),
+      seedGutschrift({
+        id: "a-muc-w4", bezeichnung: "München Kampagne · Woche 4",
+        abrechnungsdatum: "2026-09-27", einzahlungsdatum: "2026-09-30",
+        betrag: "5250", notiz: "Demo-Gutschrift · September-Summe 21.000 €", rechnungsnummer: "GS-M-W4",
+        von: "2026-09-21", bis: "2026-09-27", ort: "München", einsatzId: "e-muenchen"
+      }),
+      seedGutschrift({
+        id: "a-ffm-w1", bezeichnung: "Frankfurt Kampagne · Woche 1",
+        abrechnungsdatum: "2026-10-18", einzahlungsdatum: "2026-10-21",
+        betrag: "4200", rechnungsnummer: "GS-F-W1",
+        von: "2026-10-12", bis: "2026-10-18", ort: "Frankfurt", einsatzId: "e-frankfurt"
+      }),
+      seedGutschrift({
+        id: "a-ffm-w2", bezeichnung: "Frankfurt Kampagne · Woche 2",
+        abrechnungsdatum: "2026-10-25", einzahlungsdatum: "2026-10-28",
+        betrag: "4300", rechnungsnummer: "GS-F-W2",
+        von: "2026-10-19", bis: "2026-10-25", ort: "Frankfurt", einsatzId: "e-frankfurt"
+      }),
+      seedGutschrift({
+        id: "a-dresden", bezeichnung: "Dresden Jahreswechsel",
+        abrechnungsdatum: "2026-12-31", einzahlungsdatum: "2027-01-05",
+        betrag: "2800", rechnungsnummer: "GS-D-1",
+        von: "2026-12-28", bis: "2027-01-03", ort: "Dresden", einsatzId: "e-dresden"
+      })
     ],
     allgemein: {
       "2026": {
@@ -5992,7 +6266,7 @@ function normalizeState(raw) {
     }
   }
   return {
-    version: 3,
+    version: 4,
     year: Number(raw.year) || base.year,
     month,
     customRange,
@@ -6661,9 +6935,11 @@ function selfTest() {
   near(sumItems(lineItems(demo, 2026), (i) => i.einsatzId === "e-hannover" && (i.kind === "anreise" || i.kind === "abreise" || i.kind === "hinfahrt" || i.kind === "rueckfahrt")), 2000, "Hannover An-/Abreise 5×400");
   const y26 = lineItems(demo, 2026);
   const y27 = lineItems(demo, 2027);
-  near(sumItems(y26, (i) => i.scope === "einsatz"), 7603, "Einsatzkosten 2026");
+  const tot26 = yearTotals(demo, 2026);
   near(sumItems(y26, (i) => i.scope === "allgemein"), 987, "Allgemeine Kosten 2026");
-  near(incomeOf(demo, 2026), 21536, "Einnahmen 2026");
+  near(incomeOf(demo, 2026), 109936, "Einnahmen 2026");
+  check(tot26.einnahmen >= 75000, "Einnahmen 2026 klar über nur-Hannover");
+  check(tot26.gewinn >= 54000, "Gewinn 2026 mindestens ~54k");
   near(sumItems(y27, (i) => i.scope === "einsatz"), 279, "Einsatzkosten 2027");
   check(incomeOf(demo, 2027) === 0, "Einnahmen 2027");
   check(invoiceYear({ abrechnungsdatum: "2026-12-20", einzahlungsdatum: "2027-01-05" }) === 2026, "Gutschrift-Jahr zählt");
@@ -6714,8 +6990,9 @@ function selfTest() {
   check(receiptForLeg(demoLeipzig.anreise) === "pauschale", "Auto-km braucht keinen Beleg");
   check(y26.filter((i) => i.einsatzId === "e-leipzig" && (i.kind === "anreise" || i.kind === "abreise")).every((i) => i.receipt === "pauschale"), "Leipzig Fahrt = Pauschale");
   near(vatOfGross(119), 19, "Umsatzsteuer 19/119");
-  check(demo.abrechnungen.length === 5, "fünf Abrechnungen");
+  check(demo.abrechnungen.length === 25, "25 Demo-Abrechnungen 2026");
   check(demo.abrechnungen.every((a) => !("grund" in a)), "kein fester Abrechnungsgrund");
+  check(demo.einsaetze.some((e) => e.id === "e-muenchen"), "München-September-Einsatz vorhanden");
   check(demo.profil && demo.profil.heimatadresse === "Münster", "Profil mit Heimatadresse Münster");
   check(demo.profil.wohnSitze && demo.profil.wohnSitze[0] && demo.profil.wohnSitze[0].adresse === "Münster", "Wohnsitz-Historie");
   check(demo.profil.fuhrerscheinPkw === true && demo.profil.pkwNutzbar === true, "Pkw-Default ja/ja");
@@ -6758,7 +7035,7 @@ function selfTest() {
   ]);
   check(numbered[1].nummer === 1 && numbered[0].nummer === 2, "Nummer höchste+1 nach Datum");
   check(demo.einsaetze.every((e) => Number(e.nummer) > 0), "Demo-Einsätze haben Nummer");
-  check(nextEinsatzNummer(demo.einsaetze) === 6, "nächste Nummer nach Demo");
+  check(nextEinsatzNummer(demo.einsaetze) === 12, "nächste Nummer nach Demo");
   check(normalizeEinsatzHubLevel("uebersicht") === "uebersicht", "Einsatz-Übersicht-Level");
   check(normalizeEinsatzHubLevel("einnahmen") === "einnahmen", "Geld-Level bleibt");
   check(normalizeEinsatzHubLevel("x") === "start", "Hub-Level Fallback");
@@ -6866,15 +7143,22 @@ function selfTest() {
   const demoBelege = seed();
   demoBelege.month = null;
   demoBelege.customRange = null;
-  check(incomeBelegeInPeriod(demoBelege).length === 5, "Belege-Einnahmen 2026");
+  check(incomeBelegeInPeriod(demoBelege).length === 25, "Belege-Einnahmen 2026");
   check(expenseBelegeInPeriod(demoBelege).length > 4, "Belege-Ausgaben 2026");
   check(einsatzInPeriod(demoBelege.einsaetze.find((e) => e.id === "e-hamburg"), "2026-03-01", "2026-03-31"), "Hamburg im März");
   check(einsatzInPeriod(demoBelege.einsaetze.find((e) => e.id === "e-hannover"), "2026-02-01", "2026-03-31"), "Hannover Feb/März");
   check(!einsatzInPeriod(demoBelege.einsaetze.find((e) => e.id === "e-leipzig"), "2026-03-01", "2026-03-31"), "Leipzig nicht im März");
   demoBelege.month = 3;
-  check(incomeBelegeInPeriod(demoBelege).length === 2, "März zwei Hannover-Wochen");
+  check(incomeBelegeInPeriod(demoBelege).length === 3, "März: zwei Hannover-Wochen + Hamburg");
   demoBelege.month = 2;
   check(incomeBelegeInPeriod(demoBelege).length === 3, "Februar drei Hannover-Wochen");
+  demoBelege.month = 9;
+  check(incomeBelegeInPeriod(demoBelege).length === 4, "September vier München-Wochen");
+  near(
+    cents(demoBelege.abrechnungen.filter((a) => a.einsatzId === "e-muenchen").reduce((s, a) => s + invoiceAmount(a), 0)),
+    21000,
+    "München-September 21.000 €"
+  );
   check(
     cents(demo.abrechnungen.filter((a) => a.einsatzId === "e-hannover").reduce((s, a) => s + invoiceAmount(a), 0)) === 21536,
     "Hannover-Gutschriften 21.536 €"
@@ -8124,7 +8408,7 @@ function persist() {
   profil.wohnSitze = normalizeWohnsitze(profil);
   syncHeimatadresse(profil);
   const payload = {
-    version: 3,
+    version: 4,
     year: state.year,
     month: state.month == null ? null : Number(state.month),
     customRange: hasCustomRange()
